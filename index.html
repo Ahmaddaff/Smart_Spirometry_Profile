@@ -1,635 +1,452 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Spirometry - Portal Profile & Telemetri IoT</title>
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%);
-        }
-        .led-off { opacity: 0.15; filter: grayscale(100%); }
-        .led-on-red { background-color: #ef4444; box-shadow: 0 0 15px #ef4444; opacity: 1; }
-        .led-on-yellow { background-color: #eab308; box-shadow: 0 0 15px #eab308; opacity: 1; }
-        .led-on-green { background-color: #22c55e; box-shadow: 0 0 15px #22c55e; opacity: 1; }
-        .no-select {
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            -khtml-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-        .photo-zoom { cursor: zoom-in; }
-        #photo-viewer::backdrop { background: rgb(2 6 23 / 0.88); }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto !important; }
-            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang BreatheSync · Smart Spirometry</title>
+<meta name="description" content="Profil alat, metode pengujian, spesifikasi teknis, dan pembuat Smart Spirometry — sistem spirometri digital BreatheSync berbasis NodeMCU ESP8266.">
+<link rel="icon" type="image/png" href="assets/logo-spirometry.png">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('spirometry-tema');
+      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      if (t === 'light') document.documentElement.classList.add('light');
+    } catch (e) {}
+  })();
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          app: 'var(--c-app)',
+          card: 'var(--c-card)',
+          elev: 'var(--c-elev)',
+          elev2: 'var(--c-elev2)',
+          ink: 'var(--c-ink)',
+          ink2: 'var(--c-ink2)',
+          sub: 'var(--c-sub)',
+          sub2: 'var(--c-sub2)',
+          line: 'var(--c-line)',
+          accent: 'var(--c-accent)',
+          accent2: 'var(--c-accent2)',
+          'accent-ink': 'var(--c-accent-ink)',
+          'accent-soft': 'var(--c-accent-soft)',
+          'accent-line': 'var(--c-accent-line)'
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] }
+      }
+    }
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --c-app: #0E131F;
+    --c-card: #1E2640;
+    --c-elev: #26304E;
+    --c-elev2: #1A2340;
+    --c-ink: #F8FAFC;
+    --c-ink2: #E2E8F0;
+    --c-sub: #94A3B8;
+    --c-sub2: #AAB8C8;
+    --c-line: #2A3554;
+    --c-accent: #00D4B2;
+    --c-accent2: #0F9F8D;
+    --c-accent-ink: #05201C;
+    --c-accent-soft: rgba(0, 212, 178, .12);
+    --c-accent-line: rgba(0, 212, 178, .30);
+    --c-shadow: 0 1px 2px rgba(3, 10, 20, .35), 0 18px 40px -24px rgba(0, 212, 178, .25);
+  }
+  html.light {
+    color-scheme: light;
+    --c-app: #F5FAFA;
+    --c-card: #FFFFFF;
+    --c-elev: #F1F7F7;
+    --c-elev2: #F7FBFB;
+    --c-ink: #14313A;
+    --c-ink2: #26424B;
+    --c-sub: #5A7184;
+    --c-sub2: #526A7D;
+    --c-line: #E2E8F0;
+    --c-accent: #0E7C86;
+    --c-accent2: #0C7676;
+    --c-accent-ink: #FFFFFF;
+    --c-accent-soft: rgba(14, 124, 134, .14);
+    --c-accent-line: rgba(14, 124, 134, .30);
+    --c-shadow: 0 1px 2px rgba(16, 49, 58, .05), 0 12px 30px -16px rgba(16, 49, 58, .22);
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    background: var(--c-app);
+    color: var(--c-ink);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .logo-chip { background: #FFFFFF; border-radius: .75rem; padding: .35rem .55rem; }
+  .kartu { border: 1px solid var(--c-line); background: var(--c-card); box-shadow: var(--c-shadow); }
+  .kode { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .foto-zoom { cursor: zoom-in; }
+  #photo-viewer::backdrop { background: rgb(2 6 23 / .88); }
+  .placeholder-foto { background: var(--c-elev); border: 1px dashed var(--c-accent-line); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed no-select">
+<body class="antialiased">
 
-    <!-- NAVBAR -->
-    <nav class="fixed top-0 left-0 w-full bg-slate-900/90 backdrop-blur-md text-white z-50 shadow-lg">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <i class="fa-solid fa-lungs-virus text-teal-400 text-2xl"></i>
-                <span class="text-xl font-bold tracking-wide">Smart<span class="text-teal-400">Spirometry</span></span>
-            </div>
-            <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
-                <a href="#tentang" class="hover:text-teal-400 transition">Alasan Pengembangan</a>
-                <a href="#algoritma" class="hover:text-teal-400 transition">Sistem & Algoritma</a>
-                <a href="#komponen" class="hover:text-teal-400 transition">Spesifikasi Hardware</a>
-                <a href="#simulator" class="hover:text-teal-400 transition">Simulasi Interaktif</a>
-                <a href="#galeri" class="hover:text-teal-400 transition">Galeri Foto</a>
-            </div>
-            <div class="hidden lg:block">
-                <a href="https://smart-spirometry-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-teal-500 hover:bg-teal-600 text-slate-900 font-bold px-4 py-2 rounded-lg text-sm shadow transition flex items-center gap-2">
-                    <i class="fa-solid fa-globe"></i> Buka Web App Live
-                </a>
-            </div>
-            <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-400" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
-                <i id="mobile-menu-icon" class="fa-solid fa-bars" aria-hidden="true"></i>
-            </button>
+<a href="#utama" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">Lewati ke konten</a>
+
+<nav class="fixed inset-x-0 top-0 z-50 border-b border-line bg-app/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
+    <a href="#utama" class="flex items-center gap-3" aria-label="BreatheSync — beranda">
+      <span class="logo-chip"><img src="assets/breathesync-logo-wide.png" alt="BreatheSync" class="h-8 w-auto"></span>
+    </a>
+
+    <div class="hidden items-center gap-6 text-sm font-medium text-sub lg:flex">
+      <a href="#peta" class="transition hover:text-accent">Peta situs</a>
+      <a href="#profil" class="transition hover:text-accent">Profil alat</a>
+      <a href="#pengujian" class="transition hover:text-accent">Pengujian</a>
+      <a href="#spesifikasi" class="transition hover:text-accent">Spesifikasi</a>
+      <a href="#pembuat" class="transition hover:text-accent">Pembuat</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Ganti tema" class="rounded-lg border border-line bg-elev px-3 py-2 text-xs font-semibold text-sub transition hover:border-accent-line hover:text-accent">Tema</button>
+      <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="hidden rounded-lg bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 sm:inline-flex">Buka dashboard</a>
+      <button id="mobile-menu-toggle" type="button" class="rounded-lg border border-line bg-elev px-3 py-2 text-sm font-semibold text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-app px-5 py-4 lg:hidden">
+    <div class="flex flex-col gap-1 text-sm font-medium">
+      <a href="#peta" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Peta situs</a>
+      <a href="#profil" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Profil alat</a>
+      <a href="#cara-kerja" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Cara kerja</a>
+      <a href="#pengujian" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Pengujian</a>
+      <a href="#spesifikasi" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Spesifikasi</a>
+      <a href="#galeri" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Galeri</a>
+      <a href="#pembuat" class="rounded-lg px-3 py-2 hover:bg-elev hover:text-accent">Pembuat</a>
+      <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-2 rounded-lg bg-accent px-3 py-2 text-center font-bold text-accent-ink">Buka dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header id="utama" class="scroll-mt-24 border-b border-line pt-28 pb-16 lg:pt-36 lg:pb-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="space-y-6">
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-accent-line bg-accent-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">Tentang kami</span>
+        <span class="rounded-full border border-line bg-elev px-3 py-1 text-xs font-semibold text-sub">Karya Inovasi INDONERIS 2026</span>
+      </div>
+      <h1 class="text-4xl font-extrabold leading-tight tracking-tight lg:text-5xl">Smart Spirometry<span class="block text-accent">Skrining kapasitas paru berbasis IoT</span></h1>
+      <p class="max-w-2xl text-base leading-relaxed text-sub lg:text-lg">Perangkat portabel berbasis <strong class="text-ink2">NodeMCU ESP8266</strong> dan <strong class="text-ink2">Water Flow Sensor</strong> yang mengukur kekuatan hembusan napas, menampilkan hasil lewat LCD 16x2 dan Tri-LED, lalu mengirimkannya ke dashboard cloud secara otomatis.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#profil" class="rounded-xl bg-accent px-5 py-3 text-sm font-bold text-accent-ink transition hover:opacity-90">Lihat profil alat</a>
+        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-card px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent-line">Coba uji tanpa alat</a>
+      </div>
+      <p class="text-xs leading-relaxed text-sub2">Halaman ini menjelaskan <strong class="text-ink2">apa, mengapa, dan bagaimana</strong> alat dikembangkan. Pengukuran langsung dan diagnosa ada di dashboard.</p>
+    </div>
+
+    <div class="relative">
+      <div class="kartu overflow-hidden rounded-2xl p-4">
+        <img src="Foto/Foto%20Alat%20Utama.png" alt="Perangkat fisik Smart Spirometry" loading="lazy" decoding="async" class="foto-zoom h-80 w-full rounded-xl object-cover">
+      </div>
+      <div class="absolute -bottom-4 left-4 rounded-xl border border-accent-line bg-accent px-4 py-2 text-xs font-bold text-accent-ink shadow-lg">ESP8266 · REST API · Aiven</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="peta" class="scroll-mt-24 border-b border-line py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Satu ekosistem, tiga peran</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Peta situs BreatheSync</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sub">Supaya informasi tidak tumpang tindih, setiap tautan punya fokus yang berbeda dan saling mengarahkan.</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="kartu group rounded-2xl p-6 transition hover:border-accent-line">
+          <div class="mb-4 flex items-center justify-between"><span class="kode text-xs font-bold text-accent">01</span><span class="text-xs text-sub transition group-hover:text-accent">Buka ↗</span></div>
+          <h3 class="text-lg font-bold">Dashboard pengujian</h3>
+          <p class="kode mt-2 text-xs text-sub">smartspirometry.vercel.app</p>
+          <p class="mt-4 text-sm leading-relaxed text-sub">Sesi pasien, nilai PEF, zona klinis, diagnosa AI, dan laporan untuk dokter.</p>
+        </a>
+        <div class="kartu rounded-2xl border-accent-line p-6">
+          <div class="mb-4 flex items-center justify-between"><span class="kode text-xs font-bold text-accent">02</span><span class="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-bold text-accent">Halaman ini</span></div>
+          <h3 class="text-lg font-bold">Tentang kami</h3>
+          <p class="kode mt-2 text-xs text-sub">profilesmartspirometry.vercel.app</p>
+          <p class="mt-4 text-sm leading-relaxed text-sub">Profil alat, cara kerja, metode pengujian, spesifikasi, dan profil pembuat.</p>
         </div>
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-700 bg-slate-900 px-6 py-4">
-            <div class="flex flex-col gap-1 text-sm font-medium">
-                <a href="#tentang" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-teal-300">Alasan Pengembangan</a>
-                <a href="#algoritma" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-teal-300">Sistem & Algoritma</a>
-                <a href="#komponen" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-teal-300">Spesifikasi Hardware</a>
-                <a href="#simulator" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-teal-300">Simulasi Interaktif</a>
-                <a href="#galeri" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-teal-300">Galeri Foto</a>
-                <a href="https://smart-spirometry-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-2 rounded-lg bg-teal-500 px-3 py-2 text-center font-bold text-slate-900 hover:bg-teal-400">
-                    <i class="fa-solid fa-globe mr-2" aria-hidden="true"></i>Buka Web App Live
-                </a>
-            </div>
+        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="kartu group rounded-2xl p-6 transition hover:border-accent-line">
+          <div class="mb-4 flex items-center justify-between"><span class="kode text-xs font-bold text-accent">03</span><span class="text-xs text-sub transition group-hover:text-accent">Buka ↗</span></div>
+          <h3 class="text-lg font-bold">Uji tanpa alat</h3>
+          <p class="kode mt-2 text-xs text-sub">breathesync-uji-tiup.vercel.app</p>
+          <p class="mt-4 text-sm leading-relaxed text-sub">Tiupan virtual untuk mencoba dashboard. Hasilnya langsung muncul di dashboard.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="profil" class="scroll-mt-24 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Profil alat</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Kenapa perangkat ini dikembangkan?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sub">Smart Spirometry lahir dari kebutuhan skrining paru yang murah, portabel, dan bisa dipakai di fasilitas kesehatan primer.</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <article class="kartu rounded-2xl p-6"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">01</div><h3 class="font-bold">Deteksi dini</h3><p class="mt-2 text-sm leading-relaxed text-sub">Membantu skrining awal penurunan kapasitas paru sebelum kondisi memasuki stadium lanjut.</p></article>
+        <article class="kartu rounded-2xl p-6"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">02</div><h3 class="font-bold">Biaya terjangkau</h3><p class="mt-2 text-sm leading-relaxed text-sub">Prototipe dibangun dengan komponen komersial; total RAB dokumen INDONERIS Rp 148.500 per unit.</p></article>
+        <article class="kartu rounded-2xl p-6"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">03</div><h3 class="font-bold">Portabel</h3><p class="mt-2 text-sm leading-relaxed text-sub">Bentuk ringkas dan mudah dimobilisasi ke Puskesmas, klinik kecil, maupun kegiatan praktikum.</p></article>
+        <article class="kartu rounded-2xl p-6"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">04</div><h3 class="font-bold">Hasil mudah dibaca</h3><p class="mt-2 text-sm leading-relaxed text-sub">Tri-LED merah, kuning, hijau dan LCD 16x2 memberi indikator yang langsung dipahami pengguna awam.</p></article>
+        <article class="kartu rounded-2xl p-6"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">05</div><h3 class="font-bold">Pencatatan digital</h3><p class="mt-2 text-sm leading-relaxed text-sub">Data tiupan dikirim otomatis lewat REST API ke Vercel dan disimpan di Aiven Managed Database.</p></article>
+        <article class="kartu rounded-2xl p-6"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">06</div><h3 class="font-bold">Media pembelajaran</h3><p class="mt-2 text-sm leading-relaxed text-sub">Menjadi sarana praktik pemrosesan sinyal sensor, integrasi mikrokontroler, dan arsitektur web cloud.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara-kerja" class="scroll-mt-24 border-y border-line bg-elev2 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Cara kerja</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Dari hembusan napas sampai dashboard</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sub">Lima tahapan yang dijalankan perangkat dan sistem pendukungnya.</p>
+      </div>
+      <ol class="grid gap-4 md:grid-cols-5">
+        <li class="kartu rounded-2xl p-5"><span class="kode text-xs font-bold text-accent">01</span><h3 class="mt-3 text-sm font-bold">Tiup</h3><p class="mt-2 text-xs leading-relaxed text-sub">Pengguna menghembuskan napas kuat ke corong pipa sensor.</p></li>
+        <li class="kartu rounded-2xl p-5"><span class="kode text-xs font-bold text-accent">02</span><h3 class="mt-3 text-sm font-bold">Baca pulsa</h3><p class="mt-2 text-xs leading-relaxed text-sub">Water Flow Sensor pada pin D5 menghitung pulsa aliran udara.</p></li>
+        <li class="kartu rounded-2xl p-5"><span class="kode text-xs font-bold text-accent">03</span><h3 class="mt-3 text-sm font-bold">Kunci puncak</h3><p class="mt-2 text-xs leading-relaxed text-sub">Firmware menyaring pulsa inersia dan mengunci Peak Pressure.</p></li>
+        <li class="kartu rounded-2xl p-5"><span class="kode text-xs font-bold text-accent">04</span><h3 class="mt-3 text-sm font-bold">Tampilkan</h3><p class="mt-2 text-xs leading-relaxed text-sub">LCD 16x2 menampilkan angka; Tri-LED menyala sesuai zona.</p></li>
+        <li class="kartu rounded-2xl p-5"><span class="kode text-xs font-bold text-accent">05</span><h3 class="mt-3 text-sm font-bold">Kirim data</h3><p class="mt-2 text-xs leading-relaxed text-sub">JSON dikirim ke <span class="kode">POST /api/data</span> lalu tersimpan di Aiven.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pengujian" class="scroll-mt-24 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 grid gap-6 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Metode pengujian</span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Apa yang diuji sebelum alat dipakai?</h2>
+          <p class="mt-3 text-sm leading-relaxed text-sub">Skenario berikut dirangkum dari dokumen Karya Inovasi INDONERIS 2026. Ini adalah penjelasan metode, bukan panel pengujian langsung.</p>
         </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <header class="gradient-bg text-white pt-32 pb-20 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
-            <div class="md:w-1/2 space-y-6">
-                <div class="flex flex-wrap gap-2">
-                    <span class="bg-teal-500/20 text-teal-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-teal-500/30">Hosted on Vercel</span>
-                    <span class="bg-blue-500/20 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-blue-500/30">Aiven Managed Database</span>
-                </div>
-                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Sistem Spirometri Digital Terintegrasi Cloud & Database</h1>
-                <p class="text-slate-300 text-lg text-justify">
-                    Deteksi dini kapasitas paru-paru berbasis <span class="text-teal-300 font-semibold">Water Flow Sensor</span> dan NodeMCU ESP8266. Dilengkapi algoritma deteksi Peak Pressure dan pembersihan pulsa inersia otomatis.
-                </p>
-                <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="https://smart-spirometry-web.vercel.app/" target="_blank" class="bg-teal-500 hover:bg-teal-600 text-slate-900 font-bold px-6 py-3 rounded-lg shadow-lg transition flex items-center gap-2">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Akses Portal Vercel
-                    </a>
-                    <a href="#simulator" class="bg-slate-800 hover:bg-slate-700 text-white font-medium px-6 py-3 rounded-lg transition border border-slate-700">
-                        Coba Simulasi Tiupan
-                    </a>
-                </div>
-            </div>
-
-            <!-- Foto utama perangkat -->
-            <div class="md:w-1/2 flex justify-center">
-                <div class="relative w-full max-w-md bg-slate-800/80 p-4 rounded-2xl border border-slate-700 shadow-2xl group">
-                    <img src="Foto/Foto%20Alat%20Utama.png" alt="Perangkat utama Smart Spirometry" class="photo-zoom w-full h-72 object-cover rounded-xl border border-slate-600 group-hover:border-teal-400 transition">
-                    <div class="absolute -bottom-4 -right-4 bg-teal-500 text-slate-900 font-bold px-4 py-2 rounded-lg text-xs shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-wifi"></i> WiFi HTTP/REST Connected
-                    </div>
-                </div>
-            </div>
+        <div class="kartu rounded-2xl p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent">Ingin mencoba langsung?</p>
+          <p class="mt-2 text-sm leading-relaxed text-sub">Gunakan halaman khusus uji tanpa alat. Simulasi di halaman About us sudah dihapus agar tidak dobel.</p>
+          <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex rounded-lg bg-accent px-4 py-2 text-sm font-bold text-accent-ink">Buka uji tanpa alat ↗</a>
         </div>
-    </header>
-
-    <!-- LATAR BELAKANG / 6 ALASAN PENGEMBANGAN SECTION -->
-    <section id="tentang" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-slate-900">Mengapa Perangkat Ini Dikembangkan?</h2>
-            <div class="w-20 h-1 bg-teal-500 mx-auto mt-3 rounded-full"></div>
-            <p class="text-slate-600 mt-4">Poin utama latar belakang dan tujuan pengembangan alat berdasarkan studi kebutuhan kesehatan pernapasan.</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <article class="kartu rounded-2xl p-6"><h3 class="text-sm font-bold">Respons sensor &amp; firmware</h3><p class="mt-2 text-xs leading-relaxed text-sub">Menguji interrupt <span class="kode">pulseCounter</span> pada D5, filter <span class="kode">minPulseThreshold = 2</span>, dan penguncian puncak setelah jeda 1500 ms.</p></article>
+        <article class="kartu rounded-2xl p-6"><h3 class="text-sm font-bold">Antarmuka lokal</h3><p class="mt-2 text-xs leading-relaxed text-sub">Memverifikasi teks dan angka LCD 16x2 alamat 0x27 serta ketepatan LED Merah, Kuning, Hijau selama 5000 ms.</p></article>
+        <article class="kartu rounded-2xl p-6"><h3 class="text-sm font-bold">Telemetri HTTP/REST</h3><p class="mt-2 text-xs leading-relaxed text-sub">Memastikan payload JSON <span class="kode">SPIRO-01</span> terkirim ke endpoint Vercel dan tercatat di dashboard serta Aiven.</p></article>
+        <article class="kartu rounded-2xl p-6"><h3 class="text-sm font-bold">Uji subjek manusia</h3><p class="mt-2 text-xs leading-relaxed text-sub">Uji tiupan dengan variasi usia, berat badan, dan kebiasaan merokok untuk melihat respons indikator zona.</p></article>
+        <article class="kartu rounded-2xl p-6"><h3 class="text-sm font-bold">Benchmarking sensor</h3><p class="mt-2 text-xs leading-relaxed text-sub">Membandingkan pembacaan sensor yang dikalibrasi dengan alat medis standar untuk melihat margin ralat.</p></article>
+        <article class="kartu rounded-2xl p-6"><h3 class="text-sm font-bold">Konsistensi tiupan</h3><p class="mt-2 text-xs leading-relaxed text-sub">Tiga tiupan diperlukan agar hasil dianalisis; nilai terbaik dipakai dan kualitas teknik dinilai di dashboard.</p></article>
+      </div>
+      <div class="kartu mt-6 grid gap-5 rounded-2xl p-6 lg:grid-cols-2">
+        <div>
+          <h3 class="text-sm font-bold">Indikator pada alat</h3>
+          <p class="mt-2 text-xs leading-relaxed text-sub">Bersifat absolut dan dipakai untuk menyalakan LED.</p>
+          <ul class="mt-4 space-y-2 text-xs text-sub"><li><span class="font-bold text-ink2">Merah:</span> di bawah 500 L/m</li><li><span class="font-bold text-ink2">Kuning:</span> 500–799 L/m</li><li><span class="font-bold text-ink2">Hijau:</span> 800 L/m ke atas</li></ul>
         </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-lg transition flex flex-col">
-                <div class="w-12 h-12 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xl mb-6">
-                    <i class="fa-solid fa-heart-pulse"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-slate-800">Deteksi Dini Penyakit Pernapasan</h3>
-                <p class="text-slate-600 text-sm leading-relaxed text-justify">Penyakit kronis seperti asma dan PPOK sering kali baru terdeteksi pada stadium lanjut. Alat ini dikembangkan sebagai sarana skrining cepat guna mengurangi risiko komplikasi berat sejak awal.</p>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-lg transition flex flex-col">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-xl mb-6">
-                    <i class="fa-solid fa-hand-holding-dollar"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-slate-800">Solusi Spirometri Ekonomis</h3>
-                <p class="text-slate-600 text-sm leading-relaxed text-justify">Spirometer medis standar memiliki harga yang relatif mahal. Menggunakan pendekatan *Water Flow Sensor* yang dikalibrasi, perangkat ini menawarkan biaya produksi jauh lebih rendah tanpa mengorbankan fungsi pengukuran.</p>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-lg transition flex flex-col">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-6">
-                    <i class="fa-solid fa-kit-medical"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-slate-800">Aksesibilitas Faskes Primer</h3>
-                <p class="text-slate-600 text-sm leading-relaxed text-justify">Fasilitas kesehatan tingkat pertama seperti Puskesmas dan unit kesehatan daerah terpencil sering kali belum memiliki spirometer. Alat ini hadir dalam bentuk portabel yang mudah dimobilisasi.</p>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-lg transition flex flex-col">
-                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-xl mb-6">
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-slate-800">Kemudahan Penggunaan Mandiri</h3>
-                <p class="text-slate-600 text-sm leading-relaxed text-justify">Spirometri konvensional membutuhkan keahlian operator medis khusus. Alat ini memberikan visualisasi indikator zona warna (Merah, Kuning, Hijau) dan nilai kuantitatif yang langsung dipahami oleh masyarakat umum.</p>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-lg transition flex flex-col">
-                <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl mb-6">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-slate-800">Telemetri & Pencatatan Cloud</h3>
-                <p class="text-slate-600 text-sm leading-relaxed text-justify">Mengatasi kelemahan pencatatan manual. Data hasil tiupan secara otomatis terkirim via REST API ke server cloud Vercel dan database Aiven untuk membantu pemantauan riwayat kesehatan secara digital.</p>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-lg transition flex flex-col">
-                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-xl mb-6">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-slate-800">Media Pembelajaran IoT Medis</h3>
-                <p class="text-slate-600 text-sm leading-relaxed text-justify">Di samping manfaat medis, alat ini menjadi sarana praktik nyata bagi mahasiswa dan akademisi untuk mempelajari pemrosesan sinyal sensor, integrasi mikrokontroler, dan arsitektur web modern.</p>
-            </div>
+        <div>
+          <h3 class="text-sm font-bold">Zona klinis di dashboard</h3>
+          <p class="mt-2 text-xs leading-relaxed text-sub">Bersifat relatif terhadap target prediksi pasien, bukan angka PEF mentah.</p>
+          <ul class="mt-4 space-y-2 text-xs text-sub"><li><span class="font-bold text-ink2">Merah:</span> kurang dari 50% target</li><li><span class="font-bold text-ink2">Kuning:</span> 50–79% target</li><li><span class="font-bold text-ink2">Hijau:</span> 80% target ke atas</li></ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ALGORITMA DAN LOGIKA FIRMWARE SECTION -->
-    <section id="algoritma" class="py-20 px-6 bg-slate-900 text-white">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-teal-400 text-xs font-bold uppercase tracking-widest">Firmware Mechanics & API</span>
-                <h2 class="text-3xl font-bold mt-2">Logika Pengukuran & API Payload</h2>
-                <div class="w-20 h-1 bg-teal-500 mx-auto mt-3 rounded-full"></div>
-                <p class="text-slate-400 mt-4">Parameter utama yang diproses langsung di dalam mikrokontroler NodeMCU ESP8266.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-                <!-- Parameters Card -->
-                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 space-y-4">
-                    <h3 class="text-lg font-bold text-teal-400 flex items-center gap-2">
-                        <i class="fa-solid fa-microchip"></i> Parameter Utama Firmware
-                    </h3>
-                    <ul class="space-y-3 text-sm text-slate-300">
-                        <li class="flex justify-between border-b border-slate-700 pb-2">
-                            <span>Faktor Kalibrasi Sensor:</span>
-                            <span class="font-mono text-teal-300">calibrationFactor = 4.5</span>
-                        </li>
-                        <li class="flex justify-between border-b border-slate-700 pb-2">
-                            <span>Faktor Konversi Tekanan:</span>
-                            <span class="font-mono text-teal-300">conversionFactor = 0.325</span>
-                        </li>
-                        <li class="flex justify-between border-b border-slate-700 pb-2">
-                            <span>Filter Pulsa Inersia:</span>
-                            <span class="font-mono text-teal-300">minPulseThreshold = 2</span>
-                        </li>
-                        <li class="flex justify-between border-b border-slate-700 pb-2">
-                            <span>Timeout Tiupan Berhenti:</span>
-                            <span class="font-mono text-teal-300">blowTimeout = 1500 ms</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span>Delay Hold LCD/LED:</span>
-                            <span class="font-mono text-teal-300">delay = 5000 ms</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- JSON Payload Card -->
-                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 font-mono space-y-3">
-                    <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-800 pb-2">
-                        <span>POST /api/data</span>
-                        <span class="text-emerald-400">Content-Type: application/json</span>
-                    </div>
-                    <div class="text-xs text-slate-300 overflow-x-auto py-2">
-                        <pre class="text-teal-300">
-{
-  <span class="text-slate-400">"device_id"</span>: <span class="text-amber-300">"SPIRO-01"</span>,
-  <span class="text-slate-400">"pressure"</span>: <span class="text-emerald-400">850.0</span>,
-  <span class="text-slate-400">"status"</span>: <span class="text-amber-300">"Zona Hijau"</span>
-}
-                        </pre>
-                    </div>
-                    <p class="text-[11px] text-slate-500 font-sans text-justify">
-                        Data ini dikirimkan otomatis oleh NodeMCU ke URL Server Vercel (<code class="text-slate-300">https://smart-spirometry-web.vercel.app/api/data</code>) begitu tiupan terdeteksi berhenti secara rinci.
-                    </p>
-                </div>
-            </div>
+  <section id="spesifikasi" class="scroll-mt-24 border-y border-line bg-elev2 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Spesifikasi teknis</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Hardware, firmware, dan API</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sub">Ringkasan yang dipakai bersama oleh firmware ESP8266 dan dashboard BreatheSync.</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="kartu overflow-hidden rounded-2xl">
+          <div class="border-b border-line px-6 py-4"><h3 class="text-sm font-bold">Pinout NodeMCU V3</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-elev text-sub"><tr><th class="px-6 py-3 font-semibold">Komponen</th><th class="px-6 py-3 font-semibold">Pin / alamat</th><th class="px-6 py-3 font-semibold">Fungsi</th></tr></thead>
+              <tbody class="divide-y divide-line">
+                <tr><td class="px-6 py-3 font-semibold">Water Flow Sensor</td><td class="kode px-6 py-3 text-accent">D5</td><td class="px-6 py-3 text-sub">Interrupt pulseCounter</td></tr>
+                <tr><td class="px-6 py-3 font-semibold">LED Hijau</td><td class="kode px-6 py-3 text-accent">D6</td><td class="px-6 py-3 text-sub">Zona optimal</td></tr>
+                <tr><td class="px-6 py-3 font-semibold">LED Kuning</td><td class="kode px-6 py-3 text-accent">D7</td><td class="px-6 py-3 text-sub">Zona waspada</td></tr>
+                <tr><td class="px-6 py-3 font-semibold">LED Merah</td><td class="kode px-6 py-3 text-accent">D8</td><td class="px-6 py-3 text-sub">Zona rendah</td></tr>
+                <tr><td class="px-6 py-3 font-semibold">LCD 16x2</td><td class="kode px-6 py-3 text-accent">I2C 0x27</td><td class="px-6 py-3 text-sub">Status dan nilai real-time</td></tr>
+                <tr><td class="px-6 py-3 font-semibold">NodeMCU ESP8266</td><td class="px-6 py-3 text-sub">WiFi</td><td class="px-6 py-3 text-sub">Kontrol utama &amp; HTTP</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-    </section>
-
-    <!-- KOMPONEN HARDWARE SECTION -->
-    <section id="komponen" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-slate-900">Spesifikasi Hardware & Pinout</h2>
-            <div class="w-20 h-1 bg-teal-500 mx-auto mt-3 rounded-full"></div>
-            <p class="text-slate-600 mt-4">Pemetaan pin mikrokontroler NodeMCU ESP8266 dengan komponen pendukung.</p>
+        <div class="space-y-6">
+          <div class="kartu rounded-2xl p-6">
+            <h3 class="text-sm font-bold">Parameter firmware</h3>
+            <dl class="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+              <div class="rounded-lg bg-elev p-3"><dt class="text-sub">Kalibrasi sensor</dt><dd class="kode mt-1 font-bold text-accent">4.5</dd></div>
+              <div class="rounded-lg bg-elev p-3"><dt class="text-sub">Konversi tekanan</dt><dd class="kode mt-1 font-bold text-accent">0.325</dd></div>
+              <div class="rounded-lg bg-elev p-3"><dt class="text-sub">Filter pulsa inersia</dt><dd class="kode mt-1 font-bold text-accent">2</dd></div>
+              <div class="rounded-lg bg-elev p-3"><dt class="text-sub">Timeout tiupan</dt><dd class="kode mt-1 font-bold text-accent">1500 ms</dd></div>
+              <div class="rounded-lg bg-elev p-3 sm:col-span-2"><dt class="text-sub">Hold LCD/LED</dt><dd class="kode mt-1 font-bold text-accent">5000 ms</dd></div>
+            </dl>
+          </div>
+          <div class="kartu overflow-hidden rounded-2xl">
+            <div class="flex items-center justify-between border-b border-line px-6 py-4"><h3 class="text-sm font-bold">Payload API</h3><span class="kode text-[11px] text-accent">POST /api/data</span></div>
+            <pre class="kode overflow-x-auto p-6 text-xs leading-relaxed text-sub"><span class="text-accent">{</span>
+  <span class="text-ink2">"device_id"</span>: <span class="text-accent2">"SPIRO-01"</span>,
+  <span class="text-ink2">"pressure"</span>: <span class="text-accent2">850.0</span>,
+  <span class="text-ink2">"status"</span>: <span class="text-accent2">"Zona Hijau"</span>
+<span class="text-accent">}</span></pre>
+            <p class="border-t border-line px-6 py-4 text-[11px] leading-relaxed text-sub2">Dikirim otomatis ketika tiupan terdeteksi berhenti. Identitas pasien tidak dikirim langsung; payload memakai <span class="kode">device_id</span>.</p>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-            <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200 text-center">
-                <img src="Foto/Nodemcu%20ESP%208266%20Lolin.png" alt="NodeMCU ESP8266 Lolin" class="photo-zoom w-full h-28 object-contain bg-white rounded mb-4">
-                <h4 class="font-bold text-slate-800">NodeMCU V3</h4>
-                <p class="text-xs text-slate-500 mt-1 text-justify">Unit pemroses utama yang menjalankan skrip C++ & pengiriman data HTTP.</p>
-            </div>
+  <section id="galeri" class="scroll-mt-24 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Galeri</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Dokumentasi proyek</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sub">Bentuk fisik alat, rangkaian, dan tampilan dashboard. Klik gambar untuk memperbesar.</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <figure class="kartu overflow-hidden rounded-2xl"><img src="Foto/Close%20Up%20Alat.png" alt="Close-up perangkat Smart Spirometry" loading="lazy" decoding="async" class="foto-zoom h-56 w-full object-cover"><figcaption class="p-5"><h3 class="text-sm font-bold">Detail perangkat</h3><p class="mt-1 text-xs text-sub">Komponen dan rancangan fisik prototipe.</p></figcaption></figure>
+        <figure class="kartu overflow-hidden rounded-2xl"><img src="Foto/Wiring%20Kabel.png" alt="Rangkaian kabel Smart Spirometry" loading="lazy" decoding="async" class="foto-zoom h-56 w-full object-cover"><figcaption class="p-5"><h3 class="text-sm font-bold">Rangkaian hardware</h3><p class="mt-1 text-xs text-sub">Koneksi NodeMCU, sensor, LED, dan LCD.</p></figcaption></figure>
+        <figure class="kartu overflow-hidden rounded-2xl"><img src="Foto/Dashboard%20Monitoring.png" alt="Dashboard monitoring Smart Spirometry" loading="lazy" decoding="async" class="foto-zoom h-56 w-full object-cover"><figcaption class="p-5"><h3 class="text-sm font-bold">Dashboard monitoring</h3><p class="mt-1 text-xs text-sub">Antarmuka web yang terhubung API dan Aiven.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-            <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200 text-center">
-                <img src="Foto/Waterflow%20Sensor.png" alt="Waterflow sensor" class="photo-zoom w-full h-28 object-contain bg-white rounded mb-4">
-                <h4 class="font-bold text-slate-800">Water Flow Sensor</h4>
-                <p class="text-xs text-slate-500 mt-1 text-justify">Terhubung ke <strong>Pin D5</strong> dengan mode interrupt <code class="text-teal-600">pulseCounter</code>.</p>
-            </div>
+  <section id="pembuat" class="scroll-mt-24 border-t border-line bg-elev2 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-accent">Profil pembuat</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Tim di balik Smart Spirometry</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sub">Tiga anggota pengusul dalam Karya Inovasi INDONERIS 2026. Slot foto disiapkan dan akan diisi menyusul.</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="kartu overflow-hidden rounded-2xl">
+          <div class="placeholder-foto flex h-52 items-center justify-center"><div class="text-center"><div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-accent-line bg-accent-soft text-lg font-extrabold text-accent">AD</div><p class="mt-3 text-[11px] text-sub2">Foto menyusul</p></div></div>
+          <div class="p-6"><h3 class="text-base font-bold">Ahmad Dafanda Abdullah</h3><p class="mt-1 text-xs text-sub">Program Studi Teknologi Informasi</p><p class="mt-3 text-[11px] text-sub2">Universitas Amikom Purwokerto</p></div>
+        </article>
+        <article class="kartu overflow-hidden rounded-2xl">
+          <div class="placeholder-foto flex h-52 items-center justify-center"><div class="text-center"><div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-accent-line bg-accent-soft text-lg font-extrabold text-accent">ZD</div><p class="mt-3 text-[11px] text-sub2">Foto menyusul</p></div></div>
+          <div class="p-6"><h3 class="text-base font-bold">Zahra Dian Triyandari</h3><p class="mt-1 text-xs text-sub">Program Studi Ilmu Komunikasi</p><p class="mt-3 text-[11px] text-sub2">Universitas Amikom Purwokerto</p></div>
+        </article>
+        <article class="kartu overflow-hidden rounded-2xl">
+          <div class="placeholder-foto flex h-52 items-center justify-center"><div class="text-center"><div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-accent-line bg-accent-soft text-lg font-extrabold text-accent">FD</div><p class="mt-3 text-[11px] text-sub2">Foto menyusul</p></div></div>
+          <div class="p-6"><h3 class="text-base font-bold">Fardhan Dwi Cahyo</h3><p class="mt-1 text-xs text-sub">Program Studi Informatika</p><p class="mt-3 text-[11px] text-sub2">Universitas Amikom Purwokerto</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
 
-            <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200 text-center">
-                <img src="Foto/3%20LED.png" alt="Tiga LED indikator merah, kuning, dan hijau" class="photo-zoom w-full h-28 object-contain bg-white rounded mb-4">
-                <h4 class="font-bold text-slate-800">Sistem Tri-LED</h4>
-                <p class="text-xs text-slate-500 mt-1 text-justify">LED Hijau (<strong>D6</strong>), LED Kuning (<strong>D7</strong>), dan LED Merah (<strong>D8</strong>).</p>
-            </div>
+<footer class="border-t border-line bg-app py-12">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-[1.2fr_.8fr_.8fr]">
+      <div>
+        <span class="logo-chip inline-block"><img src="assets/breathesync-logo-wide.png" alt="BreatheSync" class="h-10 w-auto"></span>
+        <p class="mt-4 max-w-md text-xs leading-relaxed text-sub">Tim BreatheSync mengembangkan Smart Spirometry sebagai alat skrining kapasitas paru berbasis IoT untuk fasilitas kesehatan primer.</p>
+        <p class="mt-3 text-[11px] font-semibold text-ink2">Sistem ini bukan pengganti diagnosis medis.</p>
+      </div>
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-accent">Ekosistem</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-sub transition hover:text-accent">Dashboard pengujian ↗</a></li>
+          <li><a href="#utama" class="text-sub transition hover:text-accent">Tentang kami</a></li>
+          <li><a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-sub transition hover:text-accent">Uji tanpa alat ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-accent">Kontak</h3>
+        <ul class="mt-4 space-y-3 text-sm text-sub">
+          <li><a href="tel:+62895421169504" class="transition hover:text-accent">+62 895-4211-69504</a></li>
+          <li><a href="mailto:breathesync@gmail.com" class="transition hover:text-accent">breathesync@gmail.com</a></li>
+          <li>Universitas Amikom Purwokerto</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-line pt-6 text-[11px] text-sub2"><p>© <span id="tahun">2026</span> BreatheSync. All rights reserved. · Produk: Smart Spirometry.</p></div>
+  </div>
+</footer>
 
-            <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200 text-center">
-                <img src="Foto/LCD%20I2C.png" alt="LCD dengan antarmuka I2C" class="photo-zoom w-full h-28 object-contain bg-white rounded mb-4">
-                <h4 class="font-bold text-slate-800">LCD Display 16x2</h4>
-                <p class="text-xs text-slate-500 mt-1 text-justify">Komunikasi I2C alamat <code class="text-teal-600">0x27</code> untuk menampilkan status real-time.</p>
-            </div>
-        </div>
-    </section>
+<button id="back-to-top" type="button" class="fixed bottom-5 right-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-ink shadow-lg" aria-label="Kembali ke atas">↑</button>
 
-    <!-- SIMULATOR MINIGAME MENIUP INTERAKTIF -->
-    <section id="simulator" class="py-20 px-6 bg-slate-100 border-t border-slate-200">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-teal-600 text-xs font-bold uppercase tracking-widest">Interactive Game Simulation</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Simulasi Cara Pakai Alat Spirometri</h2>
-                <p class="text-slate-600 text-sm mt-2">Cobalah simulasi interaktif di bawah ini untuk merasakan bagaimana cara pasien menghembuskan napas pada alat fisik Smart Spirometry.</p>
-            </div>
+<dialog id="photo-viewer" class="w-[min(92vw,1100px)] max-w-none max-h-[90vh] rounded-2xl border border-line bg-card p-3 shadow-2xl">
+  <div class="flex justify-end pb-2"><button id="photo-viewer-close" type="button" class="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-accent-line">Tutup</button></div>
+  <img id="photo-viewer-image" src="" alt="" class="mx-auto max-h-[76vh] w-auto max-w-full rounded-lg object-contain">
+  <p id="photo-viewer-caption" class="pt-3 text-center text-xs text-sub"></p>
+</dialog>
 
-            <div class="grid md:grid-cols-2 gap-8 items-stretch">
-                <!-- Mini-Game Hardware Simulator Box -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-6">
-                    <div>
-                        <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
-                            <span class="font-bold text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid fa-gamepad text-teal-600"></i> Simulator Peniupan
-                            </span>
-                            <span id="system-state" class="text-xs font-mono bg-slate-100 px-2.5 py-1 rounded-full text-slate-600 font-semibold">STANDBY</span>
-                        </div>
+<script>
+  (function () {
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const modeSekarang = root.classList.contains('light') ? 'light' : 'dark';
+    toggle.setAttribute('aria-checked', modeSekarang === 'light' ? 'true' : 'false');
+    toggle.textContent = modeSekarang === 'light' ? 'Tema terang' : 'Tema gelap';
+    toggle.addEventListener('click', function () {
+      const light = root.classList.toggle('light');
+      try { localStorage.setItem('spirometry-tema', light ? 'light' : 'dark'); } catch (e) {}
+      toggle.setAttribute('aria-checked', light ? 'true' : 'false');
+      toggle.textContent = light ? 'Tema terang' : 'Tema gelap';
+    });
 
-                        <!-- Progress Bar Tiupan / Airflow Meter -->
-                        <div class="space-y-2 mb-6">
-                            <div class="flex justify-between text-xs font-semibold">
-                                <span class="text-slate-500">Kekuatan Hembusan Napas:</span>
-                                <span id="flow-val-display" class="text-teal-600 font-mono text-base font-bold">0 L/m</span>
-                            </div>
-                            <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden p-0.5 border border-slate-300 shadow-inner">
-                                <div id="flow-progress-bar" class="bg-teal-500 h-full w-0 rounded-full transition-all duration-100 ease-out"></div>
-                            </div>
-                            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-                                <span>0 L/m</span>
-                                <span>500 L/m (Waspada)</span>
-                                <span>1000 L/m (Optimal)</span>
-                            </div>
-                        </div>
+    const menuButton = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    menuButton.addEventListener('click', function () {
+      const terbuka = menu.classList.toggle('hidden') === false;
+      menuButton.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
+      menuButton.textContent = terbuka ? 'Tutup' : 'Menu';
+    });
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = 'Menu';
+      });
+    });
 
-                        <!-- Visual Boks Alat Fisik -->
-                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 text-white space-y-4 shadow-inner">
-                            <div class="flex justify-between items-center text-[10px] font-mono text-slate-500 border-b border-slate-800 pb-2">
-                                <span>TAMPILAN FISIK ALAT</span>
-                                <span>LCD 16x2 + TRI-LED</span>
-                            </div>
-                            
-                            <!-- Display Layar LCD Fisik -->
-                            <div class="bg-[#8bc34a] text-slate-950 p-4 rounded font-mono text-sm font-bold shadow-md border-2 border-slate-800">
-                                <div id="lcd-line1" class="text-base tracking-wide">Siap Ditiup... </div>
-                                <div id="lcd-line2" class="text-xl tracking-wider mt-1">0 L/m   </div>
-                            </div>
+    const viewer = document.getElementById('photo-viewer');
+    const viewerImage = document.getElementById('photo-viewer-image');
+    const viewerCaption = document.getElementById('photo-viewer-caption');
+    document.querySelectorAll('.foto-zoom').forEach(function (img) {
+      img.addEventListener('click', function () {
+        viewerImage.src = img.src;
+        viewerImage.alt = img.alt;
+        const figure = img.closest('figure');
+        const caption = figure ? figure.querySelector('figcaption h3') : null;
+        viewerCaption.textContent = caption ? caption.textContent : img.alt;
+        if (typeof viewer.showModal === 'function') viewer.showModal();
+      });
+    });
+    document.getElementById('photo-viewer-close').addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('click', function (event) { if (event.target === viewer) viewer.close(); });
 
-                            <!-- Panel Indikator Tiga LED -->
-                            <div class="flex justify-around items-center pt-2">
-                                <div class="flex flex-col items-center gap-1">
-                                    <div id="led-red" class="w-6 h-6 rounded-full led-off border border-slate-700 transition-all duration-300"></div>
-                                    <span class="text-[10px] font-mono text-slate-400">MERAH</span>
-                                </div>
-                                <div class="flex flex-col items-center gap-1">
-                                    <div id="led-yellow" class="w-6 h-6 rounded-full led-off border border-slate-700 transition-all duration-300"></div>
-                                    <span class="text-[10px] font-mono text-slate-400">KUNING</span>
-                                </div>
-                                <div class="flex flex-col items-center gap-1">
-                                    <div id="led-green" class="w-6 h-6 rounded-full led-off border border-slate-700 transition-all duration-300"></div>
-                                    <span class="text-[10px] font-mono text-slate-400">HIJAU</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 320) { backToTop.classList.remove('hidden'); backToTop.classList.add('flex'); }
+      else { backToTop.classList.add('hidden'); backToTop.classList.remove('flex'); }
+    }, { passive: true });
+    backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-                    <!-- Tombol Utama Tahan Untuk Meniup -->
-                    <div>
-                        <button id="btn-blow" class="w-full bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-bold py-4 rounded-xl shadow-lg transition duration-150 flex flex-col items-center justify-center gap-1 cursor-pointer select-none border-b-4 border-teal-800 active:border-b-0 active:translate-y-1">
-                            <span class="text-base flex items-center gap-2"><i class="fa-solid fa-wind text-xl animate-pulse"></i> TAHAN TOMBOL INI UNTUK MENIUP</span>
-                            <span class="text-[11px] font-normal text-teal-100">(Klik & Tahan Mouse / Sentuh Layar HP)</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Panduan Edukasi & Hasil Simulasi (Menggantikan Tabel Console) -->
-                <div class="bg-slate-900 text-white p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-6">
-                            <h3 class="text-sm font-bold flex items-center gap-2 font-mono text-teal-400">
-                                <i class="fa-solid fa-circle-info"></i> PANDUAN PENGGUNAAN ALAT
-                            </h3>
-                            <span class="text-[10px] bg-teal-500/20 text-teal-300 px-2.5 py-1 rounded font-mono">EDUKASI ALAT</span>
-                        </div>
-
-                        <!-- Langkah Langkah Penggunaan -->
-                        <div class="space-y-4 mb-6 text-sm text-slate-300">
-                            <div class="flex items-start gap-3">
-                                <div class="w-6 h-6 bg-teal-500/20 text-teal-400 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
-                                <p class="text-justify"><strong class="text-white">Persiapan:</strong> Posisikan mulut rapat pada corong pipa *Water Flow Sensor* dan tarik napas dalam-dalam.</p>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="w-6 h-6 bg-teal-500/20 text-teal-400 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
-                                <p class="text-justify"><strong class="text-white">Meniup Kuat:</strong> Hembuskan napas sekuat dan sekencang mungkin ke dalam pipa hingga paru-paru terasa kosong.</p>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="w-6 h-6 bg-teal-500/20 text-teal-400 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
-                                <p class="text-justify"><strong class="text-white">Pembacaan Hasil:</strong> Alat akan menangkap laju puncak (*Peak Pressure*), menyalakan indikator LED, dan menampilkan hasil di layar LCD.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card Evaluasi Zona Hasil Simulasi -->
-                        <div id="result-card" class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
-                            <div class="text-xs text-slate-400 font-mono">STATUS EVALUASI HASIL:</div>
-                            <div id="result-title" class="text-base font-bold text-teal-300">Siap Melakukan Pengujian</div>
-                            <p id="result-desc" class="text-xs text-slate-300 text-justify leading-relaxed">
-                                Silakan tekan dan tahan tombol di sebelah kiri untuk menguji tiupan napas Anda secara virtual.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-500 text-center">
-                        *Nilai pada simulasi dibuat secara virtual untuk demonstrasi, bukan hasil pengukuran medis. Alat ini bukan pengganti pemeriksaan atau diagnosis tenaga kesehatan.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GALERI FOTO SECTION -->
-    <section id="galeri" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-slate-900">Galeri Proyek</h2>
-            <div class="w-20 h-1 bg-teal-500 mx-auto mt-3 rounded-full"></div>
-            <p class="text-slate-600 mt-4">Dokumentasi bentuk fisik alat, skema wiring, dan dashboard portal Vercel.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <img src="Foto/Close%20Up%20Alat.png" alt="Tampilan close-up perangkat Smart Spirometry" class="photo-zoom w-full h-56 object-cover bg-white border-b border-slate-200">
-                <div class="p-4">
-                    <h4 class="font-bold text-slate-800 text-sm">Detail Perangkat</h4>
-                    <p class="text-xs text-slate-500 mt-1 text-justify">Tampilan dekat komponen dan rancangan fisik alat spirometri.</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <img src="Foto/Wiring%20Kabel.png" alt="Wiring kabel perangkat Smart Spirometry" class="photo-zoom w-full h-56 object-cover bg-white border-b border-slate-200">
-                <div class="p-4">
-                    <h4 class="font-bold text-slate-800 text-sm">Rangkaian Hardware</h4>
-                    <p class="text-xs text-slate-500 mt-1 text-justify">Koneksi NodeMCU, Water Flow Sensor (D5), LED (D6-D8), dan LCD.</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <img src="Foto/Dashboard%20Monitoring.png" alt="Dashboard monitoring Smart Spirometry" class="photo-zoom w-full h-56 object-cover bg-white border-b border-slate-200">
-                <div class="p-4">
-                    <h4 class="font-bold text-slate-800 text-sm">Dashboard Monitoring</h4>
-                    <p class="text-xs text-slate-500 mt-1 text-justify">Antarmuka web live terhubung dengan API endpoint Vercel & Aiven.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <dialog id="photo-viewer" class="w-[min(92vw,1100px)] max-w-none max-h-[90vh] rounded-2xl bg-slate-950 p-3 shadow-2xl backdrop:bg-slate-950/90">
-        <div class="flex justify-end pb-2">
-            <button id="photo-viewer-close" type="button" class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-400" aria-label="Tutup foto">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>Tutup
-            </button>
-        </div>
-        <img id="photo-viewer-image" src="" alt="" class="mx-auto max-h-[78vh] w-auto max-w-full rounded-lg object-contain">
-        <p id="photo-viewer-caption" class="pt-3 text-center text-sm text-slate-300"></p>
-    </dialog>
-
-    <!-- FOOTER -->
-    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center space-x-3">
-                <i class="fa-solid fa-lungs-virus text-teal-400 text-2xl"></i>
-                <span class="text-lg font-bold text-white">Smart Spirometry</span>
-            </div>
-            <p class="text-xs text-slate-500 text-center md:text-right">
-                Web App Live: <a href="https://smart-spirometry-web.vercel.app/" target="_blank" class="text-teal-400 hover:underline">smart-spirometry-web.vercel.app</a>
-            </p>
-        </div>
-    </footer>
-    <button id="back-to-top" type="button" class="fixed bottom-5 right-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-teal-500 text-slate-900 shadow-lg transition hover:bg-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2" aria-label="Kembali ke atas">
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-    </button>
-
-    <!-- INTERACTIVE BLOWING SIMULATOR SCRIPT -->
-    <script>
-        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-
-        function setMobileMenuOpen(isOpen) {
-            mobileMenu.classList.toggle('hidden', !isOpen);
-            mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-            mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-            mobileMenuIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-        }
-
-        mobileMenuToggle.addEventListener('click', () => {
-            setMobileMenuOpen(mobileMenuToggle.getAttribute('aria-expanded') !== 'true');
-        });
-        mobileMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
-            link.addEventListener('click', () => setMobileMenuOpen(false));
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') setMobileMenuOpen(false);
-        });
-
-        const photoViewer = document.getElementById('photo-viewer');
-        const photoViewerImage = document.getElementById('photo-viewer-image');
-        const photoViewerCaption = document.getElementById('photo-viewer-caption');
-
-        document.querySelectorAll('img.photo-zoom').forEach((image) => {
-            image.addEventListener('click', () => {
-                photoViewerImage.src = image.src;
-                photoViewerImage.alt = image.alt;
-                photoViewerCaption.textContent = image.alt;
-                photoViewer.showModal();
-            });
-        });
-        document.getElementById('photo-viewer-close').addEventListener('click', () => photoViewer.close());
-        photoViewer.addEventListener('click', (event) => {
-            if (event.target === photoViewer) photoViewer.close();
-        });
-
-        const backToTop = document.getElementById('back-to-top');
-        window.addEventListener('scroll', () => {
-            backToTop.classList.toggle('hidden', window.scrollY < 500);
-            backToTop.classList.toggle('flex', window.scrollY >= 500);
-        }, { passive: true });
-        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-        const btnBlow = document.getElementById('btn-blow');
-        const flowValDisplay = document.getElementById('flow-val-display');
-        const flowProgressBar = document.getElementById('flow-progress-bar');
-        const lcdLine1 = document.getElementById('lcd-line1');
-        const lcdLine2 = document.getElementById('lcd-line2');
-        const systemState = document.getElementById('system-state');
-        
-        const ledRed = document.getElementById('led-red');
-        const ledYellow = document.getElementById('led-yellow');
-        const ledGreen = document.getElementById('led-green');
-
-        const resultTitle = document.getElementById('result-title');
-        const resultDesc = document.getElementById('result-desc');
-
-        let blowInterval = null;
-        let currentPressure = 0;
-        let peakPressure = 0;
-        let isBlowing = false;
-        let holdTimeout = null;
-
-        function startBlowing() {
-            if (holdTimeout) clearTimeout(holdTimeout);
-            isBlowing = true;
-            systemState.textContent = "MENIUP...";
-            systemState.className = "text-xs font-mono bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full font-bold animate-pulse";
-            
-            lcdLine1.textContent = "Meniup...       ";
-
-            // Reset LED
-            ledRed.className = "w-6 h-6 rounded-full led-off border border-slate-700";
-            ledYellow.className = "w-6 h-6 rounded-full led-off border border-slate-700";
-            ledGreen.className = "w-6 h-6 rounded-full led-off border border-slate-700";
-
-            blowInterval = setInterval(() => {
-                // Simulate pressure buildup with natural fluctuation
-                currentPressure += Math.floor(Math.random() * 45) + 25;
-                if (currentPressure > 980) currentPressure = 950 + Math.floor(Math.random() * 30);
-
-                if (currentPressure > peakPressure) peakPressure = currentPressure;
-
-                flowValDisplay.textContent = `${currentPressure} L/m`;
-                lcdLine2.textContent = `${currentPressure} L/m   `;
-                
-                let percent = Math.min((currentPressure / 1000) * 100, 100);
-                flowProgressBar.style.width = `${percent}%`;
-
-            }, 80);
-        }
-
-        function stopBlowing() {
-            if (!isBlowing) return;
-            isBlowing = false;
-            clearInterval(blowInterval);
-
-            systemState.textContent = "EVALUASI HASIL";
-            systemState.className = "text-xs font-mono bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full font-bold";
-
-            // Evaluate Peak Result
-            setTimeout(() => {
-                let zoneStatus = "";
-                
-                if (peakPressure < 500) {
-                    ledRed.className = "w-6 h-6 rounded-full led-on-red border border-slate-700";
-                    lcdLine1.textContent = "Hasil: Merah   ";
-                    zoneStatus = "Zona Merah (<500 L/m)";
-                    
-                    resultTitle.textContent = "Zona Merah - Indikasi Penurunan Kapasitas";
-                    resultTitle.className = "text-base font-bold text-red-400";
-                    resultDesc.textContent = `Nilai tiupan puncak Anda adalah ${peakPressure} L/m. Nilai di bawah 500 L/m mengindikasikan adanya potensi keterbatasan aliran udara pernapasan.`;
-
-                } else if (peakPressure < 800) {
-                    ledYellow.className = "w-6 h-6 rounded-full led-on-yellow border border-slate-700";
-                    lcdLine1.textContent = "Hasil: Kuning  ";
-                    zoneStatus = "Zona Kuning (500-799 L/m)";
-
-                    resultTitle.textContent = "Zona Kuning - Perlu Pemantauan (Waspada)";
-                    resultTitle.className = "text-base font-bold text-amber-400";
-                    resultDesc.textContent = `Nilai tiupan puncak Anda adalah ${peakPressure} L/m. Kapasitas pernapasan dalam kategori cukup, disarankan rutin berolahraga dan memantau secara berkala.`;
-
-                } else {
-                    ledGreen.className = "w-6 h-6 rounded-full led-on-green border border-slate-700";
-                    lcdLine1.textContent = "Hasil: Hijau   ";
-                    zoneStatus = "Zona Hijau (≥800 L/m)";
-
-                    resultTitle.textContent = "Zona Hijau - Kapasitas Paru-Paru Optimal";
-                    resultTitle.className = "text-base font-bold text-emerald-400";
-                    resultDesc.textContent = `Luar biasa! Nilai tiupan puncak Anda mencapai ${peakPressure} L/m. Fungsi aliran pernapasan Anda berada pada performa yang sangat baik dan sehat.`;
-                }
-
-                systemState.textContent = "HOLD TAMPILAN (5s)";
-                systemState.className = "text-xs font-mono bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full font-bold";
-
-                // Auto Reset after 5 Seconds Hold
-                holdTimeout = setTimeout(() => {
-                    resetSimulator();
-                }, 5000);
-
-            }, 600);
-        }
-
-        function resetSimulator() {
-            currentPressure = 0;
-            peakPressure = 0;
-            flowValDisplay.textContent = "0 L/m";
-            flowProgressBar.style.width = "0%";
-
-            lcdLine1.textContent = "Siap Ditiup... ";
-            lcdLine2.textContent = "0 L/m   ";
-
-            ledRed.className = "w-6 h-6 rounded-full led-off border border-slate-700";
-            ledYellow.className = "w-6 h-6 rounded-full led-off border border-slate-700";
-            ledGreen.className = "w-6 h-6 rounded-full led-off border border-slate-700";
-
-            systemState.textContent = "STANDBY";
-            systemState.className = "text-xs font-mono bg-slate-100 px-2.5 py-1 rounded-full text-slate-600 font-semibold";
-
-            resultTitle.textContent = "Siap Melakukan Pengujian";
-            resultTitle.className = "text-base font-bold text-teal-300";
-            resultDesc.textContent = "Silakan tekan dan tahan tombol di sebelah kiri untuk menguji tiupan napas Anda secara virtual.";
-        }
-
-        // Event Listeners for Mouse & Touch
-        btnBlow.addEventListener('mousedown', startBlowing);
-        btnBlow.addEventListener('mouseup', stopBlowing);
-        btnBlow.addEventListener('mouseleave', stopBlowing);
-
-        btnBlow.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            startBlowing();
-        });
-        btnBlow.addEventListener('touchend', (e) => {
-            e.preventDefault();
-            stopBlowing();
-        });
-    </script>
+    document.getElementById('tahun').textContent = String(new Date().getFullYear());
+  })();
+</script>
 </body>
 </html>
