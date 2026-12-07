@@ -4,428 +4,409 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BreatheSync — Company Profile</title>
-<meta name="description" content="BreatheSync adalah tim pengembang Smart Spirometry, ekosistem skrining kapasitas paru berbasis IoT: perangkat, dashboard, dan diagnosa AI.">
+<meta name="description" content="BreatheSync adalah tim pengembang Smart Spirometry — ekosistem skrining kapasitas paru berbasis IoT, dashboard real-time, dan diagnosa AI.">
 <link rel="icon" type="image/png" href="assets/logo-spirometry.png">
 <script>
-  (function () {
-    try {
-      var t = localStorage.getItem('spirometry-tema');
-      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
-      if (t === 'light') document.documentElement.classList.add('light');
-    } catch (e) {}
-  })();
+  (function(){try{var t=localStorage.getItem('spirometry-tema');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')document.documentElement.classList.add('light')}catch(e){}})();
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          app: 'var(--c-app)', card: 'var(--c-card)', elev: 'var(--c-elev)', elev2: 'var(--c-elev2)',
-          ink: 'var(--c-ink)', ink2: 'var(--c-ink2)', sub: 'var(--c-sub)', sub2: 'var(--c-sub2)',
-          line: 'var(--c-line)', accent: 'var(--c-accent)', 'accent-ink': 'var(--c-accent-ink)',
-          'accent-soft': 'var(--c-accent-soft)', 'accent-line': 'var(--c-accent-line)'
-        },
-        fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] }
-      }
-    }
-  };
+tailwind.config={darkMode:'class',theme:{extend:{colors:{
+  app:'var(--c-app)',card:'var(--c-card)',elev:'var(--c-elev)',elev2:'var(--c-elev2)',
+  ink:'var(--c-ink)',ink2:'var(--c-ink2)',sub:'var(--c-sub)',sub2:'var(--c-sub2)',line:'var(--c-line)',
+  accent:'var(--c-accent)',accent2:'var(--c-accent2)','accent-ink':'var(--c-accent-ink)',
+  'accent-soft':'var(--c-accent-soft)','accent-line':'var(--c-accent-line)'
+},fontFamily:{sans:['"Plus Jakarta Sans"','Inter','system-ui','sans-serif']}}}};
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: dark;
-    --c-app:#0E131F; --c-card:#1A2238; --c-elev:#202B45; --c-elev2:#151E33;
-    --c-ink:#F8FAFC; --c-ink2:#E2E8F0; --c-sub:#97A6BB; --c-sub2:#8B9BB0;
-    --c-line:#28334E; --c-accent:#00D4B2; --c-accent-ink:#04231E;
-    --c-accent-soft:rgba(0,212,178,.12); --c-accent-line:rgba(0,212,178,.32);
-    --c-shadow:0 20px 50px -28px rgba(0,0,0,.7);
-    --navy:#0A1A2E; --navy2:#0E2540; --navy3:#123252;
-  }
-  html.light {
-    color-scheme: light;
-    --c-app:#F6F8FB; --c-card:#FFFFFF; --c-elev:#EEF3F8; --c-elev2:#F0F5F9;
-    --c-ink:#0F2338; --c-ink2:#1B3A55; --c-sub:#5A6E82; --c-sub2:#62768A;
-    --c-line:#DCE5ED; --c-accent:#0B8F83; --c-accent-ink:#FFFFFF;
-    --c-accent-soft:rgba(11,143,131,.10); --c-accent-line:rgba(11,143,131,.28);
-    --c-shadow:0 18px 40px -28px rgba(15,35,56,.35);
-  }
-  * { box-sizing: border-box; }
-  body { font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif; background:var(--c-app); color:var(--c-ink); -webkit-font-smoothing:antialiased; }
-  ::selection { background:var(--c-accent); color:var(--c-accent-ink); }
+/* ══════════════ TEMA DASHBOARD (identik) ══════════════ */
+:root{
+  color-scheme:dark;
+  --c-app:#0E131F; --c-card:#1E2640; --c-elev:#242E4E; --c-elev2:#1A2340;
+  --c-ink:#F8FAFC; --c-ink2:#CBD5E1; --c-sub:#94A3B8; --c-sub2:#8F9DB8;
+  --c-line:#2A3554; --c-accent:#00D4B2; --c-accent2:#22E0A1; --c-accent-ink:#062B26;
+  --c-accent-soft:rgba(0,212,178,.16); --c-accent-line:rgba(0,212,178,.32);
+  --c-overlay:rgba(10,14,24,.82); --c-grid:rgba(42,53,84,.85);
+  --c-shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px -14px rgba(0,0,0,.55);
+}
+html.light{
+  color-scheme:light;
+  --c-app:#F5FAFA; --c-card:#FFFFFF; --c-elev:#F1F7F7; --c-elev2:#F7FBFB;
+  --c-ink:#14313A; --c-ink2:#26424B; --c-sub:#5A7184; --c-sub2:#526A7D;
+  --c-line:#E2E8F0; --c-accent:#0E7C86; --c-accent2:#0C7676; --c-accent-ink:#FFFFFF;
+  --c-accent-soft:rgba(14,124,134,.14); --c-accent-line:rgba(14,124,134,.30);
+  --c-overlay:rgba(20,49,58,.38); --c-grid:rgba(226,232,240,1);
+  --c-shadow:0 1px 2px rgba(16,49,58,.05),0 12px 30px -16px rgba(16,49,58,.22);
+}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(--c-app);color:var(--c-ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--c-accent);color:var(--c-accent-ink)}
 
-  /* ── Utility + main nav ── */
-  .utility { background:#071426; color:#A9BDD3; font-size:11px; letter-spacing:.01em; }
-  .utility a { transition:color .18s ease; }
-  .utility a:hover { color:#FFFFFF; }
-  .utility-sep { width:1px; height:12px; background:rgba(255,255,255,.14); }
-  .nav-glass { background:rgba(8,24,42,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
-  .nav-scrolled { background:rgba(8,24,42,.98); box-shadow:0 10px 30px -20px rgba(0,0,0,.8); }
-  .wordmark { font-size:17px; font-weight:800; letter-spacing:-.02em; color:#FFFFFF; }
-  .wordmark span { color:#8FE3D8; }
+/* ══════════════ NAV ══════════════ */
+#nav{transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}
+#nav.scrolled{background:var(--c-overlay);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--c-line);box-shadow:var(--c-shadow)}
+.nav-link{position:relative;color:var(--c-sub2);font-size:13px;font-weight:600;transition:color .2s ease}
+.nav-link:hover{color:var(--c-accent)}
+.nav-link::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--c-accent);transition:width .25s ease}
+.nav-link:hover::after{width:100%}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--c-accent);color:var(--c-accent-ink);border-radius:9999px;padding:11px 18px;font-size:12px;font-weight:800;letter-spacing:.02em;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px var(--c-accent);filter:brightness(1.05)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--c-line);background:var(--c-elev2);color:var(--c-ink2);border-radius:9999px;padding:10px 17px;font-size:12px;font-weight:700;transition:border-color .2s ease,color .2s ease,transform .2s ease}
+.btn-outline:hover{border-color:var(--c-accent-line);color:var(--c-accent);transform:translateY(-2px)}
 
-  /* ── Hero ── */
-  .hero { position:relative; overflow:hidden; background:radial-gradient(1100px 620px at 72% 42%, #123B60 0%, #0D2846 38%, #081B30 72%, #061326 100%); }
-  .hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(to right,transparent,#000 40%,#000); pointer-events:none; }
-  .hero-glow { position:absolute; width:640px; height:640px; right:-120px; top:8%; background:radial-gradient(circle,rgba(0,212,178,.14),transparent 62%); filter:blur(12px); pointer-events:none; }
-  .slide { position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .7s ease,visibility .7s; }
-  .slide.aktif { position:relative; opacity:1; visibility:visible; }
-  .slide-copy { max-width:620px; }
-  .hero-title { font-size:clamp(38px,4.6vw,68px); line-height:1.06; letter-spacing:-.045em; font-weight:800; color:#FFFFFF; }
-  .hero-lead { color:#B9CCE0; font-size:clamp(14px,1.15vw,17px); line-height:1.75; max-width:520px; }
-  .eyebrow { font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#7DE0CE; }
-  .btn-pill { display:inline-flex; align-items:center; gap:10px; border-radius:9999px; background:#FFFFFF; color:#0A1A2E; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:14px 22px; transition:transform .2s ease,box-shadow .2s ease,background .2s ease; }
-  .btn-pill:hover { transform:translateY(-2px); box-shadow:0 16px 32px -16px rgba(255,255,255,.4); background:#EFFCF9; }
-  .btn-ghost { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.28); color:#FFFFFF; border-radius:9999px; font-size:12px; font-weight:700; padding:13px 20px; transition:border-color .2s ease,background .2s ease; }
-  .btn-ghost:hover { border-color:rgba(255,255,255,.6); background:rgba(255,255,255,.07); }
-  .hero-arrow { width:46px; height:46px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); background:rgba(6,20,36,.35); color:#FFFFFF; transition:background .2s ease,border-color .2s ease; }
-  .hero-arrow:hover { background:rgba(0,212,178,.16); border-color:rgba(0,212,178,.5); }
-  .hero-dots { display:flex; gap:8px; }
-  .hero-dot { width:26px; height:3px; border-radius:99px; background:rgba(255,255,255,.28); transition:background .25s ease,width .25s ease; }
-  .hero-dot.aktif { width:44px; background:#00D4B2; }
-  .hero-device { filter:drop-shadow(0 40px 60px rgba(0,0,0,.55)); animation:floaty 7s ease-in-out infinite; }
-  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-  .tabs-strip { background:rgba(4,15,28,.75); border-top:1px solid rgba(255,255,255,.08); }
-  .tabs-strip a { position:relative; font-size:10.5px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:#9FB4C9; padding:18px 4px; display:inline-block; transition:color .2s ease; }
-  .tabs-strip a::after { content:''; position:absolute; left:0; right:100%; bottom:0; height:2px; background:#00D4B2; transition:right .25s ease; }
-  .tabs-strip a:hover { color:#FFFFFF; }
-  .tabs-strip a:hover::after { right:0; }
+/* ══════════════ HERO ══════════════ */
+.hero{position:relative;overflow:hidden;min-height:760px;background:var(--c-app)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--c-grid) 1px,transparent 1px),linear-gradient(90deg,var(--c-grid) 1px,transparent 1px);background-size:56px 56px;opacity:.28;mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 78%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5}
+.orb-a{width:460px;height:460px;background:rgba(0,212,178,.22);top:-120px;left:-100px;animation:drift1 14s ease-in-out infinite}
+.orb-b{width:520px;height:520px;background:rgba(34,224,161,.16);bottom:-180px;right:-140px;animation:drift2 18s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(80px,60px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-70px,-50px)}}
+.halo{position:absolute;width:min(46vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid var(--c-accent-line);top:50%;left:70%;transform:translate(-50%,-50%);opacity:.35;animation:halo 6s ease-out infinite}
+.halo::before,.halo::after{content:'';position:absolute;inset:14%;border-radius:50%;border:1px dashed var(--c-accent-line);animation:spin 40s linear infinite}
+.halo::after{inset:28%;border-style:solid;opacity:.5}
+@keyframes halo{0%{transform:translate(-50%,-50%) scale(.9);opacity:0}30%{opacity:.4}100%{transform:translate(-50%,-50%) scale(1.12);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-device{filter:drop-shadow(0 45px 55px rgba(0,0,0,.6));animation:float 7s ease-in-out infinite;position:relative;z-index:2}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+.floating-chip{position:absolute;z-index:3;background:var(--c-card);border:1px solid var(--c-accent-line);border-radius:14px;padding:10px 14px;box-shadow:var(--c-shadow);animation:float 6s ease-in-out infinite}
+.floating-chip .dot{width:7px;height:7px;border-radius:99px;background:var(--c-accent);box-shadow:0 0 12px var(--c-accent)}
+.floating-chip b{font-size:12px;font-weight:800;color:var(--c-ink)}
+.floating-chip small{font-size:10px;color:var(--c-sub)}
+.chip-1{top:14%;right:2%;animation-delay:0s}
+.chip-2{bottom:20%;left:0%;animation-delay:1.4s}
+.chip-3{bottom:8%;right:6%;animation-delay:2.8s}
+.hero-title{font-size:clamp(40px,5.4vw,76px);line-height:1.04;letter-spacing:-.05em;font-weight:800;color:var(--c-ink)}
+.grad-text{background:linear-gradient(100deg,var(--c-accent),var(--c-accent2) 60%,#7DE0CE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--c-accent-line);background:var(--c-accent-soft);color:var(--c-accent);border-radius:9999px;padding:7px 13px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:99px;background:var(--c-accent);box-shadow:0 0 0 0 var(--c-accent);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--c-sub2);font-size:10px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;z-index:4}
+.scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--c-accent),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:scaleY(.4);opacity:.4}50%{transform:scaleY(1);opacity:1}}
 
-  /* ── General ── */
-  .kartu { border:1px solid var(--c-line); background:var(--c-card); box-shadow:var(--c-shadow); }
-  .kode { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-  .label { font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--c-accent); }
-  .judul { font-size:clamp(28px,3vw,42px); line-height:1.14; letter-spacing:-.035em; font-weight:800; }
-  .pembuka { font-size:14px; line-height:1.8; color:var(--c-sub); }
-  .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1); }
-  .reveal.muncul { opacity:1; transform:none; }
-  .baris { height:1px; background:var(--c-line); }
-  .stat-angka { font-size:clamp(30px,3.4vw,46px); font-weight:800; letter-spacing:-.04em; color:var(--c-ink); line-height:1; }
-  .unit-card { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
-  .unit-card:hover { transform:translateY(-6px); border-color:var(--c-accent-line); box-shadow:var(--c-shadow); }
-  .unit-card img { transition:transform .5s ease; }
-  .unit-card:hover img { transform:scale(1.05); }
+/* ══════════════ MARQUEE ══════════════ */
+.marquee{overflow:hidden;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);background:var(--c-elev2)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee-track span{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c-sub2);padding:15px 28px;white-space:nowrap}
+.marquee-track em{font-style:normal;color:var(--c-accent);padding:0 10px}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
-  /* ── CTA + footer ── */
-  .cta-band { background:linear-gradient(120deg,#0A1A2E,#103452 60%,#0B2D45); color:#FFFFFF; }
-  .footer-watermark { font-size:clamp(40px,10.5vw,150px); font-weight:800; letter-spacing:-.06em; line-height:.9; color:rgba(255,255,255,.045); white-space:nowrap; user-select:none; pointer-events:none; }
-  html.light .footer-watermark { color:rgba(11,143,131,.10); }
-  .sosial { width:38px; height:38px; display:grid; place-items:center; border-radius:10px; border:1px solid var(--c-line); background:var(--c-elev2); color:var(--c-sub); transition:color .18s ease,border-color .18s ease,transform .18s ease; }
-  .sosial:hover { color:var(--c-accent); border-color:var(--c-accent-line); transform:translateY(-2px); }
-  .logo-theme { display:block; height:2rem; width:auto; }
-  html:not(.light) .logo-theme { filter:brightness(0) invert(1); }
-  html.light .logo-theme { filter:none; }
-  @media (max-width:767px){
-    .hero-title{font-size:38px}
-    .tabs-strip a{font-size:9px;letter-spacing:.08em;padding:15px 2px}
-    .footer-watermark{font-size:44px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto!important}
-    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-    .reveal{opacity:1;transform:none}
-  }
+/* ══════════════ BENTO & CARDS ══════════════ */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+.bento > *{grid-column:span 12}
+@media(min-width:768px){.bento > *{grid-column:span 6}.bento .span-8{grid-column:span 8}.bento .span-4{grid-column:span 4}.bento .span-7{grid-column:span 7}.bento .span-5{grid-column:span 5}.bento .span-3{grid-column:span 3}.bento .span-12{grid-column:span 12}}
+.kartu{background:var(--c-card);border:1px solid var(--c-line);border-radius:18px;box-shadow:var(--c-shadow);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.kartu:hover{border-color:var(--c-accent-line);transform:translateY(-4px)}
+.glass{background:linear-gradient(145deg,var(--c-elev),var(--c-elev2))}
+.label{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c-accent)}
+.judul{font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.04em;font-weight:800}
+.pembuka{font-size:14px;line-height:1.85;color:var(--c-sub)}
+.stat{font-size:clamp(34px,4vw,54px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--c-ink)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.muncul{opacity:1;transform:none}
+.line-glow{height:1px;background:linear-gradient(90deg,transparent,var(--c-accent-line),transparent)}
+
+/* Timeline */
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;top:26px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,var(--c-accent-line),var(--c-line),var(--c-accent-line))}
+.tl-node{position:relative;z-index:1;width:52px;height:52px;border-radius:16px;background:var(--c-card);border:1px solid var(--c-accent-line);display:grid;place-items:center;color:var(--c-accent);font-weight:800;font-size:12px;box-shadow:0 0 22px var(--c-accent-soft)}
+.pipeline-step{position:relative;transition:transform .25s ease}
+.pipeline-step:hover{transform:translateY(-5px)}
+.pipeline-step:not(:last-child)::after{content:'→';position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--c-accent);font-weight:800;z-index:2}
+@media(max-width:767px){.pipeline-step:not(:last-child)::after{content:'↓';right:50%;top:auto;bottom:-20px;transform:translateX(50%)}}
+.team-card{overflow:hidden;transition:transform .3s ease,border-color .3s ease}
+.team-card:hover{transform:translateY(-6px)}
+.team-card img{transition:transform .55s ease,filter .4s ease;filter:saturate(.92)}
+.team-card:hover img{transform:scale(1.07);filter:saturate(1.1)}
+.cta-band{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--c-elev2),var(--c-elev));border:1px solid var(--c-line)}
+.cta-band::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:var(--c-accent-soft);filter:blur(80px);top:-160px;right:-80px}
+.footer-watermark{font-size:clamp(46px,11vw,170px);font-weight:800;letter-spacing:-.07em;line-height:.85;color:var(--c-line);opacity:.5;white-space:nowrap;user-select:none;pointer-events:none}
+html.light .footer-watermark{opacity:.35}
+.sosial{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--c-line);background:var(--c-elev2);color:var(--c-sub);transition:color .2s,border-color .2s,transform .2s}
+.sosial:hover{color:var(--c-accent);border-color:var(--c-accent-line);transform:translateY(-2px)}
+
+/* ══════════════ LIGHT MODE — clean clinical look ══════════════ */
+html.light .hero{background:var(--c-app)}
+html.light .orb-a{background:rgba(14,124,134,.07);opacity:.35;filter:blur(90px)}
+html.light .orb-b{background:rgba(12,118,118,.05);opacity:.3;filter:blur(90px)}
+html.light .hero-device{filter:drop-shadow(0 26px 34px rgba(20,49,58,.18))}
+html.light .grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#0C7676;-webkit-text-fill-color:#0C7676}
+html.light .hero-grid{opacity:.35}
+html.light #nav.scrolled{background:rgba(245,250,250,.92);border-bottom-color:var(--c-line)}
+html.light .pill-tag{background:rgba(14,124,134,.09)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body class="antialiased">
 
-<!-- Utility bar -->
-<div class="utility fixed inset-x-0 top-0 z-50 border-b border-white/10">
-  <div class="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-5 lg:px-10">
-    <div class="flex items-center gap-4">
-      <a href="#utama" class="font-bold tracking-wider text-white">BREATHESYNC</a>
-      <span class="utility-sep hidden sm:block"></span>
-      <nav class="hidden items-center gap-4 sm:flex" aria-label="Navigasi atas">
-        <a href="#tentang">Tentang Kami</a><a href="#produk">Produk</a><a href="#ekosistem">Ekosistem</a><a href="#tim">Tim</a><a href="#kontak">Kontak</a>
-      </nav>
-    </div>
-    <div class="flex items-center gap-3">
-      <a href="mailto:breathesync@gmail.com" aria-label="Email" title="Email" class="hidden sm:inline"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
-      <button id="theme-toggle" type="button" role="switch" aria-checked="false" class="rounded px-2 py-1 font-semibold hover:text-white" aria-label="Ganti tema">Tema</button>
-      <span class="utility-sep"></span>
-      <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-white">Dashboard ↗</a>
-    </div>
-  </div>
-</div>
-
-<!-- Main nav -->
-<nav class="nav-glass fixed inset-x-0 top-9 z-40 border-b border-white/10">
-  <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 lg:px-10">
-    <a href="#utama" class="flex items-center gap-3" aria-label="BreatheSync beranda">
-      <img src="assets/breathesync-logo-wide.png" alt="BreatheSync" class="h-9 w-auto" style="filter:brightness(0) invert(1)">
+<!-- NAV -->
+<nav id="nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+  <div class="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-5 px-5 lg:px-10">
+    <a href="#utama" class="flex items-center gap-2.5" aria-label="BreatheSync beranda">
+      <img src="assets/breathesync-logo-wide.png" alt="BreatheSync" class="h-8 w-auto nav-logo">
     </a>
-    <div class="hidden items-center gap-8 text-[13px] font-semibold text-slate-300 lg:flex">
-      <a href="#tentang" class="hover:text-white transition">Tentang Kami</a>
-      <a href="#produk" class="hover:text-white transition">Smart Spirometry</a>
-      <a href="#teknologi" class="hover:text-white transition">Teknologi</a>
-      <a href="#diagnosa" class="hover:text-white transition">Diagnosa AI</a>
-      <a href="#ekosistem" class="hover:text-white transition">Ekosistem</a>
+    <div class="hidden items-center gap-7 lg:flex">
+      <a href="#tentang" class="nav-link">Tentang</a>
+      <a href="#produk" class="nav-link">Produk</a>
+      <a href="#teknologi" class="nav-link">Teknologi</a>
+      <a href="#diagnosa" class="nav-link">Diagnosa AI</a>
+      <a href="#tim" class="nav-link">Tim</a>
     </div>
-    <div class="flex items-center gap-3">
-      <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="hidden rounded-full border border-white/25 px-4 py-2 text-[12px] font-bold text-white transition hover:border-white/60 sm:inline-flex">Uji tanpa alat ↗</a>
-      <button id="mobile-menu-toggle" type="button" class="rounded-md border border-white/25 px-3 py-2 text-xs font-bold text-white lg:hidden" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <div class="flex items-center gap-2.5">
+      <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Ganti tema" class="btn-outline !px-3 !py-2">Tema</button>
+      <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary hidden sm:inline-flex">Dashboard ↗</a>
+      <button id="mobile-menu-toggle" type="button" class="btn-outline !px-3 !py-2 lg:hidden" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#081828] px-5 py-4 lg:hidden">
-    <div class="flex flex-col gap-1 text-sm font-semibold text-slate-200">
-      <a href="#tentang" class="py-2">Tentang Kami</a><a href="#produk" class="py-2">Smart Spirometry</a><a href="#teknologi" class="py-2">Teknologi</a>
+  <div id="mobile-menu" class="hidden border-t border-line px-5 py-4 lg:hidden" style="background:var(--c-overlay);backdrop-filter:blur(16px)">
+    <div class="flex flex-col gap-1 text-sm font-semibold" style="color:var(--c-ink2)">
+      <a href="#tentang" class="py-2">Tentang</a><a href="#produk" class="py-2">Produk</a><a href="#teknologi" class="py-2">Teknologi</a>
       <a href="#diagnosa" class="py-2">Diagnosa AI</a><a href="#ekosistem" class="py-2">Ekosistem</a><a href="#tim" class="py-2">Tim</a><a href="#kontak" class="py-2">Kontak</a>
-      <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-2 rounded-full bg-white px-4 py-2 text-center font-bold text-[#0A1A2E]">Buka dashboard ↗</a>
+      <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary mt-3 justify-center">Buka dashboard ↗</a>
     </div>
   </div>
 </nav>
 
 <!-- HERO -->
-<header id="utama" class="hero scroll-mt-24 pt-[100px]">
-  <div class="hero-glow" aria-hidden="true"></div>
+<header id="utama" class="hero scroll-mt-20 flex items-center pt-24">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
 
-  <!-- Slide 1 -->
-  <section class="slide aktif" data-slide="0" aria-label="Slide 1">
-    <div class="mx-auto grid min-h-[540px] max-w-[1440px] items-center gap-8 px-5 py-14 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:py-20">
-      <div class="slide-copy">
-        <p class="eyebrow">Company Profile · 2026</p>
-        <h1 class="hero-title mt-5">Masa depan skrining paru dimulai dari sini.</h1>
-        <p class="hero-lead mt-6">Setiap hari, Tim BreatheSync membangun teknologi yang membuat pemeriksaan kapasitas paru lebih dekat, lebih cepat, dan lebih mudah diakses. Smart Spirometry mengubah satu hembusan napas menjadi data yang bisa dipahami.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#tentang" class="btn-pill">Kenali BreatheSync <span aria-hidden="true">↗</span></a>
-          <a href="#produk" class="btn-ghost">Lihat produk</a>
-        </div>
+  <div class="relative z-10 mx-auto grid w-full max-w-[1400px] items-center gap-10 px-5 pb-24 pt-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
+    <div>
+      <span class="pill-tag"><span class="pulse" aria-hidden="true"></span>Company Profile · 2026</span>
+      <h1 class="hero-title mt-6">Satu hembusan.<br><span class="grad-text">Segera menjadi insight.</span></h1>
+      <p class="pembuka mt-6 max-w-[540px]">BreatheSync mengubah perangkat sederhana menjadi ekosistem skrining paru yang terhubung — dari sensor, dashboard real-time, hingga diagnosa AI yang siap dibaca.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#tentang" class="btn-primary">Kenali kami <span aria-hidden="true">↗</span></a>
+        <a href="#produk" class="btn-outline">Jelajahi produk</a>
       </div>
-      <div class="relative hidden lg:block">
-        <img src="assets/hero-device.png" alt="Perangkat Smart Spirometry" class="hero-device mx-auto w-full max-w-[760px] object-contain" fetchpriority="high">
+      <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] font-semibold" style="color:var(--c-sub2)">
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>IoT &amp; Sensor</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>REST API</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Diagnosa AI</span>
       </div>
     </div>
-  </section>
 
-  <!-- Slide 2 -->
-  <section class="slide" data-slide="1" aria-label="Slide 2">
-    <div class="mx-auto grid min-h-[540px] max-w-[1440px] items-center gap-8 px-5 py-14 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:py-20">
-      <div class="slide-copy">
-        <p class="eyebrow">Satu perangkat · Tiga indikator</p>
-        <h2 class="hero-title mt-5">Satu hembusan, satu langkah lebih awal.</h2>
-        <p class="hero-lead mt-6">Tri-LED dan LCD 16x2 memberi hasil yang langsung terbaca, sementara sensor aliran udara mencatat detailnya. Dirancang sederhana agar bisa dipakai di fasilitas kesehatan primer.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#teknologi" class="btn-pill">Lihat teknologinya <span aria-hidden="true">↗</span></a>
-          <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-ghost">Coba simulasi</a>
-        </div>
-      </div>
-      <div class="relative hidden lg:block">
-        <img src="assets/hero-detail.png" alt="Detail perangkat Smart Spirometry" class="hero-device mx-auto w-full max-w-[700px] object-contain" loading="lazy">
-      </div>
+    <div class="relative mx-auto w-full max-w-[660px]">
+      <div class="floating-chip chip-1"><div class="flex items-center gap-2"><span class="dot"></span><b>ESP8266</b></div><small>Mikrokontroler utama</small></div>
+      <div class="floating-chip chip-2"><div class="flex items-center gap-2"><span class="dot"></span><b>3 Tiupan</b></div><small>Satu sesi pemeriksaan</small></div>
+      <div class="floating-chip chip-3"><div class="flex items-center gap-2"><span class="dot"></span><b>Real-time</b></div><small>Data terkirim otomatis</small></div>
+      <img src="assets/hero-device.png" alt="Perangkat Smart Spirometry" class="hero-device mx-auto w-full object-contain" fetchpriority="high">
     </div>
-  </section>
-
-  <!-- Slide 3 -->
-  <section class="slide" data-slide="2" aria-label="Slide 3">
-    <div class="mx-auto grid min-h-[540px] max-w-[1440px] items-center gap-8 px-5 py-14 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:py-20">
-      <div class="slide-copy">
-        <p class="eyebrow">Dari sensor ke keputusan</p>
-        <h2 class="hero-title mt-5">Data yang mengalir, laporan yang bermakna.</h2>
-        <p class="hero-lead mt-6">Tiupan terkirim otomatis lewat REST API ke dashboard. Diagnosa AI merangkai ringkasan klinis, dan laporan siap diunduh untuk pendampingan tenaga kesehatan.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#diagnosa" class="btn-pill">Pelajari diagnosa AI <span aria-hidden="true">↗</span></a>
-          <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-ghost">Buka dashboard</a>
-        </div>
-      </div>
-      <div class="relative hidden lg:block">
-        <div class="mx-auto max-w-[760px] rounded-xl border border-white/15 bg-white/5 p-3 shadow-2xl backdrop-blur">
-          <img src="assets/hero-dashboard.jpg" alt="Dashboard pemantauan Smart Spirometry" class="w-full rounded-lg object-cover" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Controls -->
-  <button id="hero-prev" type="button" class="hero-arrow absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 md:grid" aria-label="Slide sebelumnya">‹</button>
-  <button id="hero-next" type="button" class="hero-arrow absolute right-0 top-1/2 z-20 hidden -translate-y-1/2 md:grid" aria-label="Slide berikutnya">›</button>
-  <div class="absolute bottom-20 left-5 z-20 flex items-center gap-4 lg:left-10">
-    <div class="hero-dots" id="hero-dots" aria-hidden="true"></div>
-    <span id="hero-count" class="text-[11px] font-bold tracking-widest text-white/70">01 / 03</span>
   </div>
-
-  <!-- Tabs strip -->
-  <nav class="tabs-strip relative z-20" aria-label="Navigasi Company Profile">
-    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-7 gap-y-0 px-5 lg:px-10">
-      <a href="#tentang">Tentang Kami</a><a href="#produk">Smart Spirometry</a><a href="#teknologi">Teknologi</a>
-      <a href="#diagnosa">Diagnosa AI</a><a href="#ekosistem">Ekosistem</a><a href="#tim">Tim Kami</a><a href="#kontak">Kontak</a>
-    </div>
-  </nav>
+  <div class="scroll-hint"><span>Scroll</span><i></i></div>
 </header>
 
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>IoT Spirometry <em>✦</em> Peak Flow Monitoring <em>✦</em> AI Diagnosis <em>✦</em> Real-time Dashboard <em>✦</em> Tri-LED Indicator <em>✦</em> Cloud Database <em>✦</em></span>
+    <span>IoT Spirometry <em>✦</em> Peak Flow Monitoring <em>✦</em> AI Diagnosis <em>✦</em> Real-time Dashboard <em>✦</em> Tri-LED Indicator <em>✦</em> Cloud Database <em>✦</em></span>
+  </div>
+</div>
+
 <main>
-  <!-- About company -->
-  <section id="tentang" class="scroll-mt-40 py-20 lg:py-28">
-    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-10">
-      <div class="reveal">
-        <p class="label">Tentang BreatheSync</p>
-        <h2 class="judul mt-3">Kami membangun alat yang membuat skrining paru terasa sederhana.</h2>
-      </div>
-      <div class="reveal">
-        <p class="pembuka">BreatheSync adalah tim pengembang di balik <strong class="text-ink">Smart Spirometry</strong> — prototipe spirometri digital berbasis IoT dari Universitas Amikom Purwokerto. Kami menggabungkan perangkat keras yang terjangkau, perangkat lunak yang mudah dipakai, dan analisis AI untuk membantu deteksi dini penurunan kapasitas paru.</p>
-        <p class="pembuka mt-4">Fokus kami bukan sekadar menghasilkan angka, melainkan menghadirkan alur kerja yang jelas: dari tiupan di perangkat, data yang tersimpan rapi, hingga laporan yang bisa dibaca tenaga kesehatan.</p>
-        <div class="mt-8 grid grid-cols-2 gap-5 border-t border-line pt-7 sm:grid-cols-4">
-          <div><p class="stat-angka" data-hitung="3">0</p><p class="mt-2 text-xs text-sub">Sesi tiupan</p></div>
-          <div><p class="stat-angka flex items-baseline gap-2"><span data-hitung="3">0</span><span class="text-sm font-bold tracking-normal text-accent">model</span></p><p class="mt-2 text-xs text-sub">AI dalam ekosistem</p></div>
-          <div><p class="stat-angka" data-hitung="1">0</p><p class="mt-2 text-xs text-sub">Perangkat prototipe</p></div>
-          <div><p class="stat-angka" data-hitung="3">0</p><p class="mt-2 text-xs text-sub">Situs dalam ekosistem</p></div>
+  <!-- TENTANG — bento -->
+  <section id="tentang" class="scroll-mt-24 py-20 lg:py-28">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+      <div class="reveal bento">
+        <div class="kartu span-8 glass p-8 lg:p-11">
+          <p class="label">Tentang BreatheSync</p>
+          <h2 class="judul mt-4">Kami percaya skrining paru<br>harus <span class="grad-text">dekat dan sederhana.</span></h2>
+          <p class="pembuka mt-6 max-w-2xl">BreatheSync adalah tim pengembang di balik Smart Spirometry — prototipe spirometri digital berbasis IoT dari Universitas Amikom Purwokerto. Kami menggabungkan perangkat keras yang terjangkau, perangkat lunak yang mudah dipakai, dan analisis AI untuk membantu deteksi dini penurunan kapasitas paru.</p>
+          <p class="pembuka mt-4 max-w-2xl">Fokus kami bukan sekadar angka, melainkan alur kerja yang jelas: dari tiupan di perangkat, data yang tersimpan rapi, sampai laporan yang bisa dibaca tenaga kesehatan.</p>
         </div>
+        <div class="kartu span-4 flex flex-col justify-between p-8">
+          <div><p class="label">Prinsip kami</p><p class="mt-5 text-lg font-bold leading-relaxed">"Teknologi yang rumit, pengalaman yang terasa mudah."</p></div>
+          <div class="mt-8 line-glow"></div>
+          <p class="mt-5 text-xs leading-relaxed" style="color:var(--c-sub)">Satu perangkat, satu dashboard, satu alur yang nyambung.</p>
+        </div>
+        <div class="kartu span-3 p-6"><p class="stat" data-hitung="3">0</p><p class="mt-2 text-xs" style="color:var(--c-sub)">Tiupan per sesi</p></div>
+        <div class="kartu span-3 p-6"><p class="stat flex items-baseline gap-2"><span data-hitung="3">0</span><span class="text-sm font-bold" style="color:var(--c-accent)">model</span></p><p class="mt-2 text-xs" style="color:var(--c-sub)">AI dalam ekosistem</p></div>
+        <div class="kartu span-3 p-6"><p class="stat" data-hitung="1">0</p><p class="mt-2 text-xs" style="color:var(--c-sub)">Perangkat prototipe</p></div>
+        <div class="kartu span-3 p-6"><p class="stat" data-hitung="3">0</p><p class="mt-2 text-xs" style="color:var(--c-sub)">Situs yang terhubung</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Business units -->
-  <section id="produk" class="scroll-mt-40 border-y border-line bg-elev2 py-20 lg:py-28">
-    <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+  <!-- PRODUK — 3 unit -->
+  <section id="produk" class="scroll-mt-24 border-y border-line py-20 lg:py-28" style="background:var(--c-elev2)">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
       <div class="reveal flex flex-wrap items-end justify-between gap-6">
-        <div class="max-w-2xl">
-          <p class="label">Yang kami kerjakan</p>
-          <h2 class="judul mt-3">Satu ekosistem, tiga peran yang saling melengkapi.</h2>
-        </div>
-        <p class="pembuka max-w-md">Setiap bagian punya fokus tersendiri agar informasi tidak tumpang tindih dan pengguna mudah menemukan hal yang mereka cari.</p>
+        <div><p class="label">Yang kami bangun</p><h2 class="judul mt-3">Satu ekosistem, tiga peran.</h2></div>
+        <p class="pembuka max-w-md">Setiap bagian punya fokus berbeda, tapi semuanya berbagi satu data dan satu tujuan.</p>
       </div>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
-        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="unit-card kartu group overflow-hidden rounded-2xl">
-          <div class="h-48 overflow-hidden bg-[#0B2240]"><img src="assets/hero-dashboard.jpg" alt="Dashboard pengujian" class="h-full w-full object-cover opacity-90" loading="lazy"></div>
-          <div class="p-6"><p class="kode text-xs font-bold text-accent">01 / PLATFORM</p><h3 class="mt-3 text-lg font-bold">Dashboard pengujian</h3><p class="mt-2 text-sm leading-relaxed text-sub">Sesi pasien, nilai PEF, zona klinis, diagnosa AI, dan laporan yang bisa diunduh.</p><p class="mt-5 text-xs font-bold text-accent">smartspirometry.vercel.app ↗</p></div>
+      <div class="mt-10 bento">
+        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="reveal kartu span-8 overflow-hidden group">
+          <div class="relative h-64 overflow-hidden"><img src="assets/hero-dashboard.jpg" alt="Dashboard pengujian" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"><div class="absolute inset-0" style="background:linear-gradient(0deg,var(--c-card),transparent 65%)"></div></div>
+          <div class="relative -mt-10 p-7"><span class="kode text-xs font-bold" style="color:var(--c-accent)">01 / PLATFORM</span><h3 class="mt-2 text-xl font-extrabold">Dashboard pengujian</h3><p class="pembuka mt-2">Sesi pasien, PEF, zona klinis, diagnosa AI, dan laporan siap unduh.</p><p class="mt-4 text-xs font-bold" style="color:var(--c-accent)">smartspirometry.vercel.app ↗</p></div>
         </a>
-        <div class="unit-card kartu overflow-hidden rounded-2xl" style="border-color:var(--c-accent-line)">
-          <div class="flex h-48 items-center justify-center bg-[#0B2240] p-5"><img src="assets/hero-device.png" alt="Perangkat Smart Spirometry" class="h-full w-auto object-contain" loading="lazy"></div>
-          <div class="p-6"><p class="kode text-xs font-bold text-accent">02 / PRODUK</p><h3 class="mt-3 text-lg font-bold">Smart Spirometry</h3><p class="mt-2 text-sm leading-relaxed text-sub">Perangkat portabel dengan sensor aliran, Tri-LED, dan LCD untuk skrining kapasitas paru.</p><p class="mt-5 text-xs font-bold text-accent">Halaman company profile ini</p></div>
+        <div class="reveal kartu span-4 flex flex-col justify-between p-7" style="border-color:var(--c-accent-line)">
+          <div><span class="kode text-xs font-bold" style="color:var(--c-accent)">02 / PRODUK</span><h3 class="mt-2 text-xl font-extrabold">Smart Spirometry</h3><p class="pembuka mt-2">Perangkat portabel dengan sensor aliran, Tri-LED, dan LCD untuk skrining kapasitas paru.</p></div>
+          <img src="assets/hero-device.png" alt="Perangkat Smart Spirometry" class="mx-auto mt-5 h-36 w-auto object-contain" loading="lazy">
         </div>
-        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="unit-card kartu group overflow-hidden rounded-2xl">
-          <div class="flex h-48 items-center justify-center bg-[#0B2240] p-5"><img src="assets/hero-detail.png" alt="Uji tiupan tanpa alat" class="h-full w-auto object-contain" loading="lazy"></div>
-          <div class="p-6"><p class="kode text-xs font-bold text-accent">03 / AKSES</p><h3 class="mt-3 text-lg font-bold">Uji tanpa alat</h3><p class="mt-2 text-sm leading-relaxed text-sub">Simulasi tiupan lewat browser. Hasilnya masuk ke dashboard dengan API yang sama.</p><p class="mt-5 text-xs font-bold text-accent">breathesync-uji-tiup.vercel.app ↗</p></div>
+        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="reveal kartu span-12 flex flex-col items-center gap-6 p-7 sm:flex-row">
+          <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl" style="background:var(--c-accent-soft);border:1px solid var(--c-accent-line)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--c-accent)"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>
+          </div>
+          <div class="flex-1"><span class="kode text-xs font-bold" style="color:var(--c-accent)">03 / AKSES</span><h3 class="mt-1 text-lg font-extrabold">Uji tanpa alat</h3><p class="pembuka mt-1">Coba alur tiupan langsung dari browser. Hasilnya masuk ke dashboard dengan API yang sama.</p></div>
+          <span class="btn-outline shrink-0">Buka simulasi ↗</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Product detail -->
-  <section id="spesifikasi" class="scroll-mt-40 py-20 lg:py-28">
-    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 lg:grid-cols-2 lg:items-center lg:px-10">
-      <div class="reveal overflow-hidden rounded-2xl border border-line bg-[#0B2240] p-8">
-        <img src="assets/hero-device.png" alt="Foto perangkat Smart Spirometry" class="mx-auto w-full max-w-[620px] object-contain" loading="lazy">
+  <!-- PRODUK DETAIL -->
+  <section id="spesifikasi" class="scroll-mt-24 py-20 lg:py-28">
+    <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-5 lg:grid-cols-2 lg:px-10">
+      <div class="reveal relative rounded-2xl border border-line p-6" style="background:radial-gradient(circle at 50% 50%,var(--c-accent-soft),transparent 65%),var(--c-card)">
+        <div class="orb orb-a !opacity-30"></div>
+        <img src="assets/hero-device.png" alt="Perangkat Smart Spirometry" class="relative mx-auto w-full max-w-[600px] object-contain" loading="lazy">
+        <div class="relative flex flex-wrap justify-center gap-2 pb-2">
+          <span class="pill-tag">NodeMCU V3</span><span class="pill-tag">Water Flow Sensor</span><span class="pill-tag">LCD 16x2</span>
+        </div>
       </div>
       <div class="reveal">
         <p class="label">Smart Spirometry</p>
-        <h2 class="judul mt-3">Sederhana di tangan, lengkap di belakang layar.</h2>
+        <h2 class="judul mt-3">Sederhana di tangan,<br>kuat di belakang layar.</h2>
         <p class="pembuka mt-5">Perangkat memakai NodeMCU ESP8266 dan Water Flow Sensor pada pin D5. Tiga tiupan dikumpulkan dalam satu sesi, lalu firmware mengunci nilai puncak dan mengirimkannya ke dashboard.</p>
-        <dl class="mt-8 grid grid-cols-2 gap-4 text-sm">
-          <div class="kartu rounded-xl p-4"><dt class="text-xs text-sub">Mikrokontroler</dt><dd class="mt-1 font-bold">ESP8266 / NodeMCU V3</dd></div>
-          <div class="kartu rounded-xl p-4"><dt class="text-xs text-sub">Sensor aliran</dt><dd class="mt-1 font-bold">Water Flow Sensor · D5</dd></div>
-          <div class="kartu rounded-xl p-4"><dt class="text-xs text-sub">Indikator</dt><dd class="mt-1 font-bold">Tri-LED · D6 / D7 / D8</dd></div>
-          <div class="kartu rounded-xl p-4"><dt class="text-xs text-sub">Tampilan</dt><dd class="mt-1 font-bold">LCD 16x2 I2C · 0x27</dd></div>
-        </dl>
-        <a href="#teknologi" class="btn-pill mt-8" style="background:var(--c-accent);color:var(--c-accent-ink)">Spesifikasi lengkap <span aria-hidden="true">↗</span></a>
+        <div class="mt-8 grid grid-cols-2 gap-3">
+          <div class="kartu p-4"><p class="text-[11px]" style="color:var(--c-sub)">Mikrokontroler</p><p class="mt-1 text-sm font-bold">ESP8266 / V3</p></div>
+          <div class="kartu p-4"><p class="text-[11px]" style="color:var(--c-sub)">Sensor aliran</p><p class="mt-1 text-sm font-bold">Flow · D5</p></div>
+          <div class="kartu p-4"><p class="text-[11px]" style="color:var(--c-sub)">Indikator</p><p class="mt-1 text-sm font-bold">Tri-LED D6–D8</p></div>
+          <div class="kartu p-4"><p class="text-[11px]" style="color:var(--c-sub)">Tampilan</p><p class="mt-1 text-sm font-bold">LCD I2C 0x27</p></div>
+        </div>
+        <a href="#teknologi" class="btn-primary mt-8">Lihat cara kerjanya ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- Technology -->
-  <section id="teknologi" class="scroll-mt-40 border-y border-line bg-elev2 py-20 lg:py-28">
-    <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+  <!-- TEKNOLOGI — timeline -->
+  <section id="teknologi" class="scroll-mt-24 border-y border-line py-20 lg:py-28" style="background:var(--c-elev2)">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
       <div class="reveal max-w-2xl">
         <p class="label">Teknologi &amp; cara kerja</p>
-        <h2 class="judul mt-3">Dari hembusan napas sampai data tersimpan.</h2>
-        <p class="pembuka mt-4">Lima langkah singkat yang dijalankan perangkat dan sistem pendukungnya setiap kali pemeriksaan dilakukan.</p>
+        <h2 class="judul mt-3">Dari hembusan napas ke data yang bermakna.</h2>
+        <p class="pembuka mt-4">Lima langkah yang dijalankan perangkat dan sistem pendukungnya setiap kali pemeriksaan dilakukan.</p>
       </div>
-      <ol class="mt-10 grid gap-3 md:grid-cols-5">
-        <li class="reveal kartu rounded-xl p-5"><span class="kode text-xs font-bold text-accent">01</span><h3 class="mt-4 text-sm font-bold">Tiup</h3><p class="mt-2 text-xs leading-relaxed text-sub">Pengguna menghembuskan napas kuat ke corong sensor.</p></li>
-        <li class="reveal kartu rounded-xl p-5"><span class="kode text-xs font-bold text-accent">02</span><h3 class="mt-4 text-sm font-bold">Baca pulsa</h3><p class="mt-2 text-xs leading-relaxed text-sub">Sensor pada D5 menghitung pulsa aliran udara.</p></li>
-        <li class="reveal kartu rounded-xl p-5"><span class="kode text-xs font-bold text-accent">03</span><h3 class="mt-4 text-sm font-bold">Kunci puncak</h3><p class="mt-2 text-xs leading-relaxed text-sub">Firmware menyaring pulsa inersia dan mengunci Peak Pressure.</p></li>
-        <li class="reveal kartu rounded-xl p-5"><span class="kode text-xs font-bold text-accent">04</span><h3 class="mt-4 text-sm font-bold">Tampilkan</h3><p class="mt-2 text-xs leading-relaxed text-sub">LCD menampilkan angka; LED menyala sesuai zona.</p></li>
-        <li class="reveal kartu rounded-xl p-5"><span class="kode text-xs font-bold text-accent">05</span><h3 class="mt-4 text-sm font-bold">Kirim data</h3><p class="mt-2 text-xs leading-relaxed text-sub">JSON dikirim ke <span class="kode">POST /api/data</span> dan disimpan.</p></li>
-      </ol>
-      <div class="reveal kartu mt-5 grid gap-6 rounded-2xl p-6 lg:grid-cols-2">
-        <div><h3 class="text-sm font-bold">Indikator pada alat</h3><p class="mt-2 text-xs text-sub">Absolut, dipakai untuk menyalakan LED.</p><ul class="mt-4 space-y-2 text-xs text-sub"><li><strong class="text-ink">Merah</strong> — di bawah 500 L/m</li><li><strong class="text-ink">Kuning</strong> — 500–799 L/m</li><li><strong class="text-ink">Hijau</strong> — 800 L/m ke atas</li></ul></div>
-        <div><h3 class="text-sm font-bold">Zona klinis di dashboard</h3><p class="mt-2 text-xs text-sub">Relatif terhadap target prediksi pasien.</p><ul class="mt-4 space-y-2 text-xs text-sub"><li><strong class="text-ink">Merah</strong> — kurang dari 50% target</li><li><strong class="text-ink">Kuning</strong> — 50–79% target</li><li><strong class="text-ink">Hijau</strong> — 80% target ke atas</li></ul></div>
+      <div class="timeline mt-14 grid gap-8 md:grid-cols-5">
+        <div class="reveal text-center"><div class="tl-node mx-auto">01</div><h3 class="mt-5 text-sm font-bold">Tiup</h3><p class="mt-2 text-xs leading-relaxed" style="color:var(--c-sub)">Hembusan kuat ke corong sensor.</p></div>
+        <div class="reveal text-center"><div class="tl-node mx-auto">02</div><h3 class="mt-5 text-sm font-bold">Baca pulsa</h3><p class="mt-2 text-xs leading-relaxed" style="color:var(--c-sub)">Sensor D5 menghitung aliran udara.</p></div>
+        <div class="reveal text-center"><div class="tl-node mx-auto">03</div><h3 class="mt-5 text-sm font-bold">Kunci puncak</h3><p class="mt-2 text-xs leading-relaxed" style="color:var(--c-sub)">Firmware menyaring pulsa inersia.</p></div>
+        <div class="reveal text-center"><div class="tl-node mx-auto">04</div><h3 class="mt-5 text-sm font-bold">Tampilkan</h3><p class="mt-2 text-xs leading-relaxed" style="color:var(--c-sub)">LCD angka, LED sesuai zona.</p></div>
+        <div class="reveal text-center"><div class="tl-node mx-auto">05</div><h3 class="mt-5 text-sm font-bold">Kirim data</h3><p class="mt-2 text-xs leading-relaxed" style="color:var(--c-sub)">JSON ke <span class="kode">POST /api/data</span>.</p></div>
+      </div>
+      <div class="reveal kartu mt-12 grid gap-6 p-7 md:grid-cols-2">
+        <div><h3 class="text-sm font-bold">Indikator pada alat</h3><p class="mt-2 text-xs" style="color:var(--c-sub)">Absolut, menyalakan LED.</p><ul class="mt-4 space-y-2 text-xs" style="color:var(--c-sub)"><li><strong style="color:var(--c-ink)">Merah</strong> — di bawah 500 L/m</li><li><strong style="color:var(--c-ink)">Kuning</strong> — 500–799 L/m</li><li><strong style="color:var(--c-ink)">Hijau</strong> — 800 L/m ke atas</li></ul></div>
+        <div><h3 class="text-sm font-bold">Zona klinis di dashboard</h3><p class="mt-2 text-xs" style="color:var(--c-sub)">Relatif terhadap target prediksi.</p><ul class="mt-4 space-y-2 text-xs" style="color:var(--c-sub)"><li><strong style="color:var(--c-ink)">Merah</strong> — &lt; 50% target</li><li><strong style="color:var(--c-ink)">Kuning</strong> — 50–79% target</li><li><strong style="color:var(--c-ink)">Hijau</strong> — ≥ 80% target</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- AI -->
-  <section id="diagnosa" class="scroll-mt-40 py-20 lg:py-28">
-    <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+  <!-- DIAGNOSA AI -->
+  <section id="diagnosa" class="scroll-mt-24 py-20 lg:py-28">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
       <div class="reveal max-w-2xl">
         <p class="label">Diagnosa AI</p>
-        <h2 class="judul mt-3">AI membantu merangkai laporan, bukan menggantikan dokter.</h2>
-        <p class="pembuka mt-4">Setelah tiga tiupan, sistem mengirim data ke model bahasa. Hasilnya berupa ringkasan, kategori keparahan, dugaan pola, tindak lanjut, dan batasan pemeriksaan.</p>
+        <h2 class="judul mt-3">AI merangkai laporan,<br>bukan menggantikan dokter.</h2>
+        <p class="pembuka mt-4">Setelah tiga tiupan, data dikirim ke model bahasa. Hasilnya berupa ringkasan, keparahan, dugaan pola, tindak lanjut, dan batasan pemeriksaan.</p>
       </div>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <article class="reveal kartu rounded-2xl p-6"><span class="kode text-xs font-bold text-accent">01</span><h3 class="mt-4 font-bold">Data yang dibaca</h3><p class="mt-2 text-sm leading-relaxed text-sub">Usia, jenis kelamin, tinggi, berat, tiga nilai PEF, PEF terbaik, capaian persentase, dan kualitas tiupan.</p></article>
-        <article class="reveal kartu rounded-2xl p-6"><span class="kode text-xs font-bold text-accent">02</span><h3 class="mt-4 font-bold">Yang dihasilkan</h3><p class="mt-2 text-sm leading-relaxed text-sub">Ringkasan, tingkat keparahan, dugaan pola, kemungkinan kondisi, tindak lanjut, edukasi pasien, dan tingkat keyakinan.</p></article>
-        <article class="reveal kartu rounded-2xl p-6"><span class="kode text-xs font-bold text-accent">03</span><h3 class="mt-4 font-bold">Batasan penting</h3><p class="mt-2 text-sm leading-relaxed text-sub">AI hanya memakai PEF, bukan FEV1/FVC. Hasil tetap memerlukan penilaian tenaga kesehatan dan bukan diagnosis pasti.</p></article>
-      </div>
-      <div class="reveal kartu mt-5 flex flex-wrap items-center justify-between gap-5 rounded-2xl p-6">
-        <div class="max-w-2xl"><h3 class="text-sm font-bold">Tiga model dalam ekosistem, satu rantai yang andal.</h3><p class="mt-2 text-sm leading-relaxed text-sub">GLM-4.5-Flash menjadi model utama. Jalur produksi saat ini memakai endpoint GLM BigModel sebagai cadangan; MiniMax M3.1 Flash dan Gemini 3.8 Flash tetap tersedia sebagai opsi konfigurasi. Bila seluruh model gagal, laporan tetap tampil dengan mode aturan klinis.</p></div>
-        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-pill" style="background:var(--c-accent);color:var(--c-accent-ink)">Lihat di dashboard ↗</a>
+      <div class="mt-12 bento">
+        <div class="reveal kartu span-4 p-7"><span class="kode text-xs font-bold" style="color:var(--c-accent)">01</span><h3 class="mt-4 font-bold">Data yang dibaca</h3><p class="pembuka mt-2">Usia, jenis kelamin, tinggi, berat, tiga nilai PEF, PEF terbaik, capaian persentase, dan kualitas tiupan.</p></div>
+        <div class="reveal kartu span-4 p-7"><span class="kode text-xs font-bold" style="color:var(--c-accent)">02</span><h3 class="mt-4 font-bold">Yang dihasilkan</h3><p class="pembuka mt-2">Ringkasan, keparahan, dugaan pola, kemungkinan kondisi, tindak lanjut, edukasi, dan tingkat keyakinan.</p></div>
+        <div class="reveal kartu span-4 p-7"><span class="kode text-xs font-bold" style="color:var(--c-accent)">03</span><h3 class="mt-4 font-bold">Batasan penting</h3><p class="pembuka mt-2">AI hanya memakai PEF, bukan FEV1/FVC. Hasil tetap memerlukan penilaian tenaga kesehatan.</p></div>
+        <div class="reveal kartu span-12 p-7">
+          <p class="label">Rantai model</p>
+          <h3 class="mt-3 text-lg font-extrabold">Tiga model dalam ekosistem, satu rantai yang andal.</h3>
+          <p class="pembuka mt-2">GLM-4.5-Flash menjadi model utama. Jalur produksi saat ini memakai endpoint GLM BigModel sebagai cadangan; MiniMax M3.1 Flash dan Gemini 3.8 Flash tetap tersedia sebagai opsi konfigurasi. Jika seluruh model gagal, laporan tetap tampil dengan mode aturan klinis.</p>
+          <div class="mt-6 grid gap-3 md:grid-cols-4">
+            <div class="pipeline-step kartu p-4 text-center"><p class="text-xs font-bold">GLM-4.5-Flash</p><p class="mt-1 text-[10px]" style="color:var(--c-sub)">Model utama</p></div>
+            <div class="pipeline-step kartu p-4 text-center"><p class="text-xs font-bold">GLM BigModel</p><p class="mt-1 text-[10px]" style="color:var(--c-sub)">Cadangan aktif</p></div>
+            <div class="pipeline-step kartu p-4 text-center"><p class="text-xs font-bold">MiniMax · Gemini</p><p class="mt-1 text-[10px]" style="color:var(--c-sub)">Opsi konfigurasi</p></div>
+            <div class="pipeline-step kartu p-4 text-center" style="border-color:var(--c-accent-line)"><p class="text-xs font-bold" style="color:var(--c-accent)">Laporan</p><p class="mt-1 text-[10px]" style="color:var(--c-sub)">Siap diunduh</p></div>
+          </div>
+          <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary mt-7">Lihat di dashboard ↗</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Ecosystem -->
-  <section id="ekosistem" class="scroll-mt-40 border-y border-line bg-elev2 py-20 lg:py-28">
-    <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+  <!-- EKOSISTEM -->
+  <section id="ekosistem" class="scroll-mt-24 border-y border-line py-20 lg:py-28" style="background:var(--c-elev2)">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
       <div class="reveal"><p class="label">Ekosistem BreatheSync</p><h2 class="judul mt-3">Tiga alamat, satu alur kerja.</h2></div>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="reveal kartu rounded-2xl p-6 transition hover:border-accent-line"><span class="kode text-xs font-bold text-accent">01</span><h3 class="mt-3 text-lg font-bold">Dashboard pengujian</h3><p class="mt-2 text-sm text-sub">Sesi, PEF, zona klinis, diagnosa AI, dan unduhan laporan.</p><p class="mt-5 text-xs font-bold text-accent">Buka ↗</p></a>
-        <div class="reveal kartu rounded-2xl p-6" style="border-color:var(--c-accent-line)"><span class="kode text-xs font-bold text-accent">02</span><h3 class="mt-3 text-lg font-bold">Company profile</h3><p class="mt-2 text-sm text-sub">Profil tim, produk, teknologi, metode, dan dokumentasi proyek.</p><p class="mt-5 text-xs font-bold text-accent">Halaman ini</p></div>
-        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="reveal kartu rounded-2xl p-6 transition hover:border-accent-line"><span class="kode text-xs font-bold text-accent">03</span><h3 class="mt-3 text-lg font-bold">Uji tanpa alat</h3><p class="mt-2 text-sm text-sub">Coba alur tiupan dari browser dengan API yang sama.</p><p class="mt-5 text-xs font-bold text-accent">Buka ↗</p></a>
+      <div class="mt-10 bento">
+        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="reveal kartu span-4 p-7"><span class="kode text-xs font-bold" style="color:var(--c-accent)">01</span><h3 class="mt-3 text-lg font-extrabold">Dashboard</h3><p class="pembuka mt-2">Sesi, PEF, zona klinis, diagnosa AI, dan unduhan laporan.</p><p class="mt-5 text-xs font-bold" style="color:var(--c-accent)">Buka ↗</p></a>
+        <div class="reveal kartu span-4 p-7" style="border-color:var(--c-accent-line)"><span class="kode text-xs font-bold" style="color:var(--c-accent)">02</span><h3 class="mt-3 text-lg font-extrabold">Company profile</h3><p class="pembuka mt-2">Profil tim, produk, teknologi, metode, dan dokumentasi proyek.</p><p class="mt-5 text-xs font-bold" style="color:var(--c-accent)">Halaman ini</p></div>
+        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="reveal kartu span-4 p-7"><span class="kode text-xs font-bold" style="color:var(--c-accent)">03</span><h3 class="mt-3 text-lg font-extrabold">Uji tanpa alat</h3><p class="pembuka mt-2">Coba alur tiupan dari browser dengan API yang sama.</p><p class="mt-5 text-xs font-bold" style="color:var(--c-accent)">Buka ↗</p></a>
       </div>
     </div>
   </section>
 
-  <!-- Team -->
-  <section id="tim" class="scroll-mt-40 py-20 lg:py-28">
-    <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+  <!-- TIM -->
+  <section id="tim" class="scroll-mt-24 py-20 lg:py-28">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
       <div class="reveal"><p class="label">Tim BreatheSync</p><h2 class="judul mt-3">Orang-orang di balik Smart Spirometry.</h2><p class="pembuka mt-4">Tim pengembang dari Universitas Amikom Purwokerto dengan latar belakang teknologi dan komunikasi.</p></div>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
-        <article class="reveal kartu overflow-hidden rounded-2xl"><img src="assets/team-ahmad.jpg" alt="Ahmad Dafanda Abdullah" class="h-80 w-full object-cover" style="object-position:50% 35%" loading="lazy"><div class="p-6"><h3 class="text-base font-bold">Ahmad Dafanda Abdullah</h3><p class="mt-1 text-sm text-sub">Program Studi Teknologi Informasi</p><p class="mt-3 text-xs text-sub2">Universitas Amikom Purwokerto</p></div></article>
-        <article class="reveal kartu overflow-hidden rounded-2xl"><img src="assets/team-zahra.jpg" alt="Zahra Dian Triyandari" class="h-80 w-full object-cover" style="object-position:50% 35%" loading="lazy"><div class="p-6"><h3 class="text-base font-bold">Zahra Dian Triyandari</h3><p class="mt-1 text-sm text-sub">Program Studi Ilmu Komunikasi</p><p class="mt-3 text-xs text-sub2">Universitas Amikom Purwokerto</p></div></article>
-        <article class="reveal kartu overflow-hidden rounded-2xl"><img src="assets/team-fardhan.jpg" alt="Fardhan Dwi Cahyo" class="h-80 w-full object-cover" style="object-position:50% 35%" loading="lazy"><div class="p-6"><h3 class="text-base font-bold">Fardhan Dwi Cahyo</h3><p class="mt-1 text-sm text-sub">Program Studi Informatika</p><p class="mt-3 text-xs text-sub2">Universitas Amikom Purwokerto</p></div></article>
+      <div class="mt-10 bento">
+        <article class="reveal kartu team-card span-4"><img src="assets/team-ahmad.jpg" alt="Ahmad Dafanda Abdullah" class="h-80 w-full object-cover" style="object-position:50% 35%" loading="lazy"><div class="p-6"><h3 class="font-bold">Ahmad Dafanda Abdullah</h3><p class="mt-1 text-sm" style="color:var(--c-sub)">Program Studi Teknologi Informasi</p><p class="mt-3 text-[11px]" style="color:var(--c-sub2)">Universitas Amikom Purwokerto</p></div></article>
+        <article class="reveal kartu team-card span-4"><img src="assets/team-zahra.jpg" alt="Zahra Dian Triyandari" class="h-80 w-full object-cover" style="object-position:50% 35%" loading="lazy"><div class="p-6"><h3 class="font-bold">Zahra Dian Triyandari</h3><p class="mt-1 text-sm" style="color:var(--c-sub)">Program Studi Ilmu Komunikasi</p><p class="mt-3 text-[11px]" style="color:var(--c-sub2)">Universitas Amikom Purwokerto</p></div></article>
+        <article class="reveal kartu team-card span-4"><img src="assets/team-fardhan.jpg" alt="Fardhan Dwi Cahyo" class="h-80 w-full object-cover" style="object-position:50% 35%" loading="lazy"><div class="p-6"><h3 class="font-bold">Fardhan Dwi Cahyo</h3><p class="mt-1 text-sm" style="color:var(--c-sub)">Program Studi Informatika</p><p class="mt-3 text-[11px]" style="color:var(--c-sub2)">Universitas Amikom Purwokerto</p></div></article>
       </div>
     </div>
   </section>
 
-  <!-- Gallery -->
-  <section id="galeri" class="scroll-mt-40 border-y border-line bg-elev2 py-20 lg:py-28">
-    <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
-      <div class="reveal"><p class="label">Galeri</p><h2 class="judul mt-3">Dokumentasi proyek.</h2><p class="pembuka mt-4">Bentuk fisik alat dan rangkaian dari dokumentasi proyek.</p></div>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
-        <figure class="reveal kartu overflow-hidden rounded-2xl"><img src="assets/gallery-device.jpg" alt="Foto alat Smart Spirometry" class="h-56 w-full object-cover" loading="lazy"><figcaption class="p-5"><h3 class="text-sm font-bold">Foto alat proyek</h3><p class="mt-1 text-xs text-sub">Dokumentasi fisik alat.</p></figcaption></figure>
-        <figure class="reveal kartu overflow-hidden rounded-2xl"><img src="assets/gallery-detail.jpg" alt="Detail perangkat Smart Spirometry" class="h-56 w-full object-cover" loading="lazy"><figcaption class="p-5"><h3 class="text-sm font-bold">Detail perangkat</h3><p class="mt-1 text-xs text-sub">Komponen dan rancangan fisik prototipe.</p></figcaption></figure>
-        <figure class="reveal kartu overflow-hidden rounded-2xl"><img src="assets/gallery-wiring.jpg" alt="Skema rangkaian Smart Spirometry" class="h-56 w-full object-cover" loading="lazy"><figcaption class="p-5"><h3 class="text-sm font-bold">Skema rangkaian</h3><p class="mt-1 text-xs text-sub">Koneksi sensor, mikrokontroler, dan LCD.</p></figcaption></figure>
+  <!-- GALERI -->
+  <section id="galeri" class="scroll-mt-24 border-y border-line py-20 lg:py-28" style="background:var(--c-elev2)">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+      <div class="reveal"><p class="label">Galeri</p><h2 class="judul mt-3">Dokumentasi proyek.</h2><p class="pembuka mt-4">Bentuk fisik alat dan rangkaian.</p></div>
+      <div class="mt-10 bento">
+        <figure class="reveal kartu span-4 overflow-hidden"><img src="assets/gallery-device.jpg" alt="Foto alat Smart Spirometry" class="h-56 w-full object-cover" loading="lazy"><figcaption class="p-5"><h3 class="text-sm font-bold">Foto alat proyek</h3><p class="mt-1 text-xs" style="color:var(--c-sub)">Dokumentasi fisik alat.</p></figcaption></figure>
+        <figure class="reveal kartu span-4 overflow-hidden"><img src="assets/gallery-detail.jpg" alt="Detail perangkat" class="h-56 w-full object-cover" loading="lazy"><figcaption class="p-5"><h3 class="text-sm font-bold">Detail perangkat</h3><p class="mt-1 text-xs" style="color:var(--c-sub)">Komponen prototipe.</p></figcaption></figure>
+        <figure class="reveal kartu span-4 overflow-hidden"><img src="assets/gallery-wiring.jpg" alt="Skema rangkaian" class="h-56 w-full object-cover" loading="lazy"><figcaption class="p-5"><h3 class="text-sm font-bold">Skema rangkaian</h3><p class="mt-1 text-xs" style="color:var(--c-sub)">Koneksi sensor &amp; LCD.</p></figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="cta-band py-20 lg:py-28">
-    <div class="mx-auto grid max-w-[1440px] gap-8 px-5 lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:px-10">
-      <div><p class="eyebrow">Mari bergerak bersama</p><h2 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight lg:text-5xl">Skrining paru yang lebih dekat dengan masyarakat.</h2></div>
-      <div class="text-sm leading-relaxed text-slate-300"><p>Coba dashboardnya, uji alurnya tanpa perangkat, atau hubungi tim untuk diskusi lebih lanjut.</p><div class="mt-6 flex flex-wrap gap-3"><a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-pill">Buka dashboard ↗</a><a href="mailto:breathesync@gmail.com" class="btn-ghost">Hubungi tim</a></div></div>
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+      <div class="reveal cta-band rounded-3xl p-9 lg:p-14">
+        <div class="relative grid gap-8 lg:grid-cols-[1.3fr_.7fr] lg:items-center">
+          <div><p class="label">Mari bergerak bersama</p><h2 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight lg:text-5xl">Skrining paru yang lebih dekat dengan masyarakat.</h2></div>
+          <div><p class="pembuka">Coba dashboardnya, uji alurnya tanpa perangkat, atau hubungi tim untuk diskusi lebih lanjut.</p><div class="mt-6 flex flex-wrap gap-3"><a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Buka dashboard ↗</a><a href="mailto:breathesync@gmail.com" class="btn-outline">Hubungi tim</a></div></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- Footer -->
-<footer id="kontak" class="scroll-mt-40 border-t border-line bg-app pt-10">
-  <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+<!-- FOOTER -->
+<footer id="kontak" class="scroll-mt-24 border-t border-line pt-10" style="background:var(--c-app)">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
     <div class="footer-watermark" aria-hidden="true">BREATHESYNC</div>
-    <div class="baris my-5"></div>
+    <div class="line-glow my-6"></div>
     <div class="grid gap-10 pb-12 md:grid-cols-[1.4fr_.6fr_.6fr]">
       <div>
-        <img src="assets/breathesync-logo-wide.png" alt="BreatheSync" class="logo-theme h-10 w-auto">
-        <p class="mt-5 max-w-md text-xs leading-relaxed text-sub">Tim BreatheSync · Pengembang Smart Spirometry. Alat skrining kapasitas paru berbasis IoT untuk fasilitas kesehatan primer.</p>
-        <p class="mt-3 inline-flex items-center gap-2 text-[11px] font-bold text-accent"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Sistem ini bukan pengganti diagnosis medis</p>
+        <img src="assets/breathesync-logo-wide.png" alt="BreatheSync" class="h-9 w-auto" id="footer-logo">
+        <p class="mt-5 max-w-md text-xs leading-relaxed" style="color:var(--c-sub)">Tim BreatheSync · Pengembang Smart Spirometry. Alat skrining kapasitas paru berbasis IoT untuk fasilitas kesehatan primer.</p>
+        <p class="mt-3 inline-flex items-center gap-2 text-[11px] font-bold" style="color:var(--c-accent)"><span class="h-1.5 w-1.5 rounded-full" style="background:var(--c-accent)"></span>Sistem ini bukan pengganti diagnosis medis</p>
       </div>
-      <div><h3 class="text-[11px] font-extrabold uppercase tracking-widest text-ink2">Ekosistem</h3><ul class="mt-4 space-y-3 text-sm text-sub"><li><a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Dashboard ↗</a></li><li><a href="#utama" class="hover:text-accent">Company profile</a></li><li><a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Uji tanpa alat ↗</a></li></ul></div>
-      <div><h3 class="text-[11px] font-extrabold uppercase tracking-widest text-ink2">Kontak</h3><div class="mt-4 flex flex-wrap gap-2"><a href="tel:+62895421169504" class="sosial" aria-label="Telepon" title="Telepon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a><a href="mailto:breathesync@gmail.com" class="sosial" aria-label="Email" title="Email"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a><a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="sosial" aria-label="Dashboard" title="Dashboard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></a><a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="sosial" aria-label="Uji tanpa alat" title="Uji tanpa alat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></a></div><p class="mt-4 text-xs leading-relaxed text-sub2">+62895421169504<br>breathesync@gmail.com<br>Universitas Amikom Purwokerto</p><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[11px] font-bold text-sub hover:text-accent">↑ Back to top</button></div>
+      <div><h3 class="text-[11px] font-extrabold uppercase tracking-widest" style="color:var(--c-ink2)">Ekosistem</h3><ul class="mt-4 space-y-3 text-sm" style="color:var(--c-sub)"><li><a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">Dashboard ↗</a></li><li><a href="#utama" class="hover:text-accent transition">Company profile</a></li><li><a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">Uji tanpa alat ↗</a></li></ul></div>
+      <div><h3 class="text-[11px] font-extrabold uppercase tracking-widest" style="color:var(--c-ink2)">Kontak</h3><div class="mt-4 flex flex-wrap gap-2">
+        <a href="tel:+62895421169504" class="sosial" aria-label="Telepon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="mailto:breathesync@gmail.com" class="sosial" aria-label="Email"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
+        <a href="https://smartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" class="sosial" aria-label="Dashboard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></a>
+        <a href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" class="sosial" aria-label="Uji tanpa alat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></a>
+      </div><p class="mt-4 text-xs leading-relaxed" style="color:var(--c-sub2)">+62895421169504<br>breathesync@gmail.com<br>Universitas Amikom Purwokerto</p><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="btn-outline mt-5">↑ Back to top</button></div>
     </div>
-    <div class="baris"></div>
-    <p class="py-6 text-center text-[11px] text-sub2">© <span id="tahun">2026</span> Tim BreatheSync. All rights reserved. · Produk: Smart Spirometry.</p>
+    <div class="line-glow"></div>
+    <p class="py-6 text-center text-[11px]" style="color:var(--c-sub2)">© <span id="tahun">2026</span> Tim BreatheSync. All rights reserved. · Produk: Smart Spirometry.</p>
   </div>
 </footer>
 
@@ -433,76 +414,47 @@
 (function(){
   var root=document.documentElement;
 
+  /* Logo theme — inverted white in dark mode like dashboard */
+  var logo=document.querySelector('.nav-logo'), footerLogo=document.getElementById('footer-logo');
+  function applyLogo(){
+    var dark=!root.classList.contains('light');
+    if(logo)logo.style.filter=dark?'brightness(0) invert(1)':'none';
+    if(footerLogo)footerLogo.style.filter=dark?'brightness(0) invert(1)':'none';
+  }
+  applyLogo();
+
   /* Theme */
   var toggle=document.getElementById('theme-toggle');
-  var light=root.classList.contains('light');
-  toggle.textContent=light?'☀ Terang':'◐ Gelap';
-  toggle.setAttribute('aria-checked',light?'true':'false');
+  function setToggle(){var light=root.classList.contains('light');toggle.textContent=light?'☀ Terang':'◐ Gelap';toggle.setAttribute('aria-checked',light?'true':'false')}
+  setToggle();
   toggle.addEventListener('click',function(){
-    light=root.classList.toggle('light');
+    var light=root.classList.toggle('light');
     try{localStorage.setItem('spirometry-tema',light?'light':'dark')}catch(e){}
-    toggle.textContent=light?'☀ Terang':'◐ Gelap';
-    toggle.setAttribute('aria-checked',light?'true':'false');
+    setToggle();applyLogo();
   });
+
+  /* Nav scroll state */
+  var nav=document.getElementById('nav');
+  function navState(){nav.classList.toggle('scrolled',window.scrollY>24)}
+  navState();window.addEventListener('scroll',navState,{passive:true});
 
   /* Mobile menu */
-  var menuBtn=document.getElementById('mobile-menu-toggle'), menu=document.getElementById('mobile-menu');
-  menuBtn.addEventListener('click',function(){
-    var open=menu.classList.toggle('hidden')===false;
-    menuBtn.setAttribute('aria-expanded',open?'true':'false');
-    menuBtn.textContent=open?'Tutup':'Menu';
-  });
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
-    menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='Menu';
-  })});
+  var mb=document.getElementById('mobile-menu-toggle'),menu=document.getElementById('mobile-menu');
+  mb.addEventListener('click',function(){var open=menu.classList.toggle('hidden')===false;mb.setAttribute('aria-expanded',open?'true':'false');mb.textContent=open?'Tutup':'Menu'});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.add('hidden');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'})});
 
-  /* Hero carousel */
-  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var dotsWrap=document.getElementById('hero-dots'), count=document.getElementById('hero-count');
-  var idx=0, timer;
-  slides.forEach(function(_,i){
-    var b=document.createElement('button'); b.type='button'; b.className='hero-dot'+(i===0?' aktif':''); b.setAttribute('aria-label','Slide '+(i+1));
-    b.addEventListener('click',function(){go(i);reset()});
-    dotsWrap.appendChild(b);
-  });
-  var dots=Array.prototype.slice.call(dotsWrap.children);
-  function go(n){
-    idx=(n+slides.length)%slides.length;
-    slides.forEach(function(s,i){s.classList.toggle('aktif',i===idx)});
-    dots.forEach(function(d,i){d.classList.toggle('aktif',i===idx)});
-    count.textContent=String(idx+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-  }
-  function reset(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},6500)}
-  document.getElementById('hero-prev').addEventListener('click',function(){go(idx-1);reset()});
-  document.getElementById('hero-next').addEventListener('click',function(){go(idx+1);reset()});
-  var hero=document.getElementById('utama');
-  hero.addEventListener('mouseenter',function(){clearInterval(timer)});
-  hero.addEventListener('mouseleave',reset);
-  /* Swipe on touch devices */
-  var touchX=0;
-  hero.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].screenX},{passive:true});
-  hero.addEventListener('touchend',function(e){
-    var dx=e.changedTouches[0].screenX-touchX;
-    if(Math.abs(dx)>50){go(dx<0?idx+1:idx-1);reset()}
-  },{passive:true});
-  reset();
+  /* Reveal */
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('muncul');ro.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
 
-  /* Reveal on scroll */
-  var revealer=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('muncul');revealer.unobserve(e.target)} });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){revealer.observe(el)});
-
-  /* Number counters */
-  var counter=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var el=e.target, target=parseInt(el.getAttribute('data-hitung'),10)||0, suffix=el.getAttribute('data-suffix')||'', start=null;
-      function step(ts){ if(!start)start=ts; var p=Math.min((ts-start)/900,1); el.textContent=Math.round(target*p)+suffix; if(p<1)requestAnimationFrame(step); }
-      requestAnimationFrame(step); counter.unobserve(el);
-    });
-  },{threshold:.5});
-  document.querySelectorAll('[data-hitung]').forEach(function(el){counter.observe(el)});
+  /* Counters */
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target,target=parseInt(el.getAttribute('data-hitung'),10)||0,start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);co.unobserve(el);
+  })},{threshold:.5});
+  document.querySelectorAll('[data-hitung]').forEach(function(el){co.observe(el)});
 
   document.getElementById('tahun').textContent=String(new Date().getFullYear());
 })();
