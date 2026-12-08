@@ -15,11 +15,11 @@ tailwind.config={darkMode:'class',theme:{extend:{colors:{
   app:'var(--c-app)',card:'var(--c-card)',elev:'var(--c-elev)',elev2:'var(--c-elev2)',
   ink:'var(--c-ink)',ink2:'var(--c-ink2)',sub:'var(--c-sub)',sub2:'var(--c-sub2)',line:'var(--c-line)',
   accent:'var(--c-accent)',accent2:'var(--c-accent2)','accent-ink':'var(--c-accent-ink)',
-  'accent-soft':'var(--c-accent-soft)','accent-line':'var(--c-accent-line)'
+  'accent-soft':'var(--c-accent-soft)','accent-line':'var(--c-accent-line)',mint:'#14e3a8'
 },fontFamily:{sans:['"Plus Jakarta Sans"','Inter','system-ui','sans-serif']}}}};
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ══════════════ TEMA DASHBOARD (identik) ══════════════ */
 :root{
@@ -72,13 +72,15 @@ body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(-
 @keyframes haloLight{0%{transform:translate(-50%,-50%) scale(.9);opacity:0}30%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1.12);opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-device-wrap{position:relative}
-.device-sinar,.device-sinar-rim,.device-sinar-scan{position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask:url('assets/hero-device.png') center/contain no-repeat;mask:url('assets/hero-device.png') center/contain no-repeat}
-.device-sinar{background:radial-gradient(62% 62% at 50% 48%,var(--c-accent) 0%,var(--c-accent2) 52%,transparent 100%);filter:blur(30px);opacity:.55;animation:sinar 5.5s ease-in-out infinite}
-.device-sinar-rim{background:linear-gradient(135deg,var(--c-accent2),var(--c-accent) 65%);filter:blur(6px);opacity:.55;animation:sinar 4.4s ease-in-out infinite .7s}
-.device-sinar-scan{background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.18) 46%,var(--c-accent2) 50%,rgba(255,255,255,.18) 54%,transparent 62%);background-size:260% 100%;filter:blur(3px);opacity:.5;animation:scan 4.8s linear infinite}
-@keyframes sinar{0%,100%{transform:scale(1.015)}50%{transform:scale(1.055)}}
-@keyframes scan{0%{background-position:160% 0}100%{background-position:-80% 0}}
 .hero-device{filter:drop-shadow(0 0 18px rgba(0,212,178,.38)) drop-shadow(0 45px 55px rgba(0,0,0,.6));animation:float 7s ease-in-out infinite;position:relative;z-index:2}
+#device-3d{position:relative;z-index:2;aspect-ratio:1.34/1;cursor:grab;animation:float 7s ease-in-out infinite}
+#device-3d:active{cursor:grabbing}
+#device-3d canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.device-3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease;pointer-events:none}
+#device-3d.no-webgl .device-3d-fallback{opacity:1}
+.device-3d-hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:3;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--c-sub2);white-space:nowrap;opacity:.85}
+.hero-device-wrap::before{content:'';position:absolute;z-index:0;left:18%;right:18%;bottom:7%;height:30%;background:radial-gradient(ellipse at center,rgba(0,0,0,.48),rgba(0,0,0,.18) 55%,transparent 76%);filter:blur(18px);pointer-events:none}
+html.light .hero-device-wrap::before{background:radial-gradient(ellipse at center,rgba(20,49,58,.22),transparent 74%)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
 .floating-chip{position:absolute;z-index:3;background:var(--c-card);border:1px solid var(--c-accent-line);border-radius:14px;padding:10px 14px;box-shadow:var(--c-shadow);animation:float 6s ease-in-out infinite}
 .floating-chip .dot{width:7px;height:7px;border-radius:99px;background:var(--c-accent);box-shadow:0 0 12px var(--c-accent)}
@@ -188,18 +190,112 @@ html.light .hero{background:var(--c-app)}
 html.light .halo{animation:haloLight 6s ease-out infinite}
 html.light .orb-a{background:rgba(14,124,134,.14);opacity:.5;filter:blur(70px)}
 html.light .orb-b{background:rgba(12,118,118,.12);opacity:.45;filter:blur(70px)}
-html.light .device-sinar{opacity:.38;filter:blur(30px)}
-html.light .device-sinar-rim{opacity:.32;filter:blur(7px)}
-html.light .device-sinar-scan{opacity:.22}
 html.light .hero-device{filter:drop-shadow(0 0 16px rgba(14,124,134,.3)) drop-shadow(0 26px 34px rgba(20,49,58,.18))}
 html.light .grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#0C7676;-webkit-text-fill-color:#0C7676}
 html.light .hero-grid{opacity:.35}
 html.light #nav.scrolled{background:rgba(245,250,250,.92);border-bottom-color:var(--c-line)}
 html.light .pill-tag{background:rgba(14,124,134,.09)}
+/* ══════════════ MINIMALIST CINEMATIC LOADING SCREEN ══════════════ */
+body.intro-locked{overflow:hidden}
+#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(20,227,168,.08) 0%,transparent 55%),radial-gradient(circle at 50% 50%,#0a121c 0%,#060a0f 100%);transition:transform 1.15s cubic-bezier(.22,1,.36,1),opacity .9s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+#intro-overlay.is-sliding-down{transform:translate3d(0,100vh,0);opacity:0;pointer-events:none}
+#camera-rig{position:relative;width:100%;max-width:920px;height:480px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1);will-change:transform}
+#camera-rig.scene-1-blow{transform:translate3d(0,0,0) scale(1)}
+#camera-rig.scene-2-zoom-in{transform:translate3d(-315px,-12px,0) scale(2.55)}
+#camera-rig.scene-3-zoom-out{transform:translate3d(0,-10px,0) scale(.32)}
+#camera-rig.scene-4-slide-down{transform:translate3d(140px,240px,0) scale(.28);transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
+.silhouette-breathe{transform-origin:280px 280px;animation:softBreath 2.6s ease-in-out infinite}
+@keyframes softBreath{0%,100%{transform:scale(1)}40%{transform:scale(1.025,1.015)}}
+.breath-wave-1{stroke-dasharray:24 18;animation:streamFlow .8s linear infinite}
+.breath-wave-2{stroke-dasharray:12 16;animation:streamFlow .55s linear infinite}
+@keyframes streamFlow{from{stroke-dashoffset:84}to{stroke-dashoffset:0}}
+.led-red-core{transition:fill .35s ease,filter .35s ease}
+.led-red-engaged .led-red-core{fill:#ff3b5c;filter:drop-shadow(0 0 10px #ff3b5c) drop-shadow(0 0 22px rgba(255,59,92,.85))}
+.sensor-ripple{opacity:0;transform-origin:572px 264px}
+.led-red-engaged .sensor-ripple-1{animation:rippleWave 1.4s cubic-bezier(.16,1,.3,1) infinite}
+.led-red-engaged .sensor-ripple-2{animation:rippleWave 1.4s cubic-bezier(.16,1,.3,1) .5s infinite}
+@keyframes rippleWave{0%{transform:scale(.5);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.iot-pulse-network{opacity:0;transform:scale(.85);transition:opacity .9s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.iot-pulse-network.is-active{opacity:1;transform:scale(1)}
+.iot-ring-pulse{transform-origin:450px 245px;animation:pulseRing 3s ease-out infinite}
+@keyframes pulseRing{0%{transform:scale(.92);opacity:.45}100%{transform:scale(1.18);opacity:0}}
+@media(max-width:767px){#camera-rig{height:360px}#camera-rig.scene-2-zoom-in{transform:translate3d(-85px,-8px,0) scale(2.1)}#camera-rig.scene-3-zoom-out{transform:translate3d(0,-6px,0) scale(.3)}#camera-rig.scene-4-slide-down{transform:translate3d(45px,180px,0) scale(.28)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body class="antialiased">
+
+<!-- ══════════════ MINIMALIST CINEMATIC LOADING SCREEN ══════════════ -->
+<div id="intro-overlay" role="status" aria-live="polite">
+  <div class="absolute top-6 inset-x-6 sm:inset-x-10 flex items-center justify-between z-20">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-mint shadow-[0_0_12px_#14e3a8]"></span>
+      <span class="font-bold text-base tracking-tight text-white">BreatheSync</span>
+    </div>
+    <button id="btn-skip-intro" type="button" class="text-xs font-medium text-slate-400 hover:text-white px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-all cursor-pointer">Lewati</button>
+  </div>
+
+  <div id="camera-rig" class="scene-1-blow select-none">
+    <canvas id="breath-particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <svg viewBox="0 0 900 480" class="w-full h-full overflow-visible relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="userAmbientGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#14e3a8" stop-opacity="0.16"/><stop offset="100%" stop-color="#14e3a8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="silhouetteStroke" x1="210" y1="140" x2="350" y2="390" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#94a3b8" stop-opacity=".85"/><stop offset="55%" stop-color="#14e3a8" stop-opacity=".65"/><stop offset="100%" stop-color="#0f172a" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="silhouetteFill" x1="230" y1="150" x2="320" y2="390" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#132030" stop-opacity=".9"/><stop offset="100%" stop-color="#080d14" stop-opacity=".4"/></linearGradient>
+        <linearGradient id="airflowGradient" x1="335" y1="215" x2="620" y2="310" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#14e3a8"/><stop offset="60%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#ff3b5c"/></linearGradient>
+        <linearGradient id="sleekDeviceGrad" x1="535" y1="175" x2="725" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1b222c"/><stop offset="50%" stop-color="#11161d"/><stop offset="100%" stop-color="#0a0e13"/></linearGradient>
+      </defs>
+
+      <g id="iot-network-layer" class="iot-pulse-network">
+        <circle cx="450" cy="245" r="185" stroke="#14e3a8" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <circle cx="450" cy="245" r="285" stroke="#14e3a8" stroke-opacity=".14" stroke-width="1.2" class="iot-ring-pulse"/>
+        <circle cx="450" cy="245" r="395" stroke="#38bdf8" stroke-opacity=".1" stroke-width="1"/>
+        <circle cx="265" cy="245" r="4" fill="#14e3a8"/><circle cx="635" cy="245" r="4" fill="#14e3a8"/><circle cx="450" cy="60" r="4" fill="#38bdf8"/><circle cx="450" cy="430" r="4" fill="#14e3a8"/>
+        <g transform="translate(135, 130)"><rect width="122" height="32" rx="16" fill="#0b1119" stroke="#14e3a8" stroke-opacity=".35" stroke-width="1.2"/><circle cx="16" cy="16" r="3.5" fill="#14e3a8"/><text x="28" y="20" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10.5">ESP8266</text></g>
+        <g transform="translate(645, 130)"><rect width="132" height="32" rx="16" fill="#0b1119" stroke="#14e3a8" stroke-opacity=".35" stroke-width="1.2"/><circle cx="16" cy="16" r="3.5" fill="#14e3a8"/><text x="28" y="20" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10.5">Cloud Sync</text></g>
+      </g>
+
+      <g id="user-silhouette" class="silhouette-breathe">
+        <circle cx="280" cy="245" r="115" fill="url(#userAmbientGlow)"/>
+        <path d="M212 395 C214 328, 232 276, 268 264 L272 234 C256 226, 248 208, 252 186 C256 162, 276 148, 298 150 C318 152, 330 167, 331 186 L337 197 C339 201, 336 205, 331 206 L330 214 C333 217, 332 222, 327 224 C323 233, 313 237, 302 236 L300 264 C324 272, 338 316, 344 395" fill="url(#silhouetteFill)" stroke="url(#silhouetteStroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M258 298 C275 332, 315 344, 368 328" stroke="url(#silhouetteStroke)" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <g id="spiral-tube-system">
+        <rect x="331" y="210" width="24" height="10" rx="5" transform="rotate(6 331 210)" fill="#0f172a" stroke="#14e3a8" stroke-width="1.5"/>
+        <path d="M354 217 C406 225, 396 332, 478 334 C538 335, 592 328, 622 298" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+        <path d="M354 217 C406 225, 396 332, 478 334 C538 335, 592 328, 622 298" stroke="#94a3b8" stroke-opacity=".35" stroke-width="10" stroke-linecap="round" stroke-dasharray="3 6"/>
+        <path d="M342 216 C398 224, 390 332, 478 334 C538 335, 592 328, 622 298" stroke="url(#airflowGradient)" stroke-width="3" stroke-linecap="round" class="breath-wave-1"/>
+        <path d="M345 219 C400 228, 394 336, 478 337 C538 338, 592 331, 622 301" stroke="#14e3a8" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round" class="breath-wave-2"/>
+      </g>
+
+      <g id="spirometer-unit">
+        <rect x="530" y="170" width="200" height="124" rx="22" fill="#14e3a8" fill-opacity=".09"/>
+        <rect x="538" y="176" width="184" height="112" rx="16" fill="url(#sleekDeviceGrad)" stroke="#334155" stroke-width="1.8"/>
+        <rect x="541" y="179" width="178" height="106" rx="13.5" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+        <circle cx="572" cy="206" r="6" fill="#064e3b"/><circle cx="572" cy="206" r="4.2" fill="#10b981" fill-opacity=".5"/>
+        <circle cx="572" cy="235" r="6" fill="#451a03"/><circle cx="572" cy="235" r="4.2" fill="#f59e0b" fill-opacity=".5"/>
+        <g id="red-indicator-node">
+          <circle cx="572" cy="264" r="10" stroke="#ff3b5c" stroke-width="1.5" class="sensor-ripple sensor-ripple-1"/>
+          <circle cx="572" cy="264" r="10" stroke="#ff3b5c" stroke-width="1" class="sensor-ripple sensor-ripple-2"/>
+          <circle cx="572" cy="264" r="7" fill="#3b0712"/><circle cx="572" cy="264" r="5.2" fill="#ff3b5c" class="led-red-core"/><circle cx="570.5" cy="262.5" r="1.4" fill="#ffe4e6" fill-opacity=".9"/>
+        </g>
+        <g transform="translate(602, 198)">
+          <rect width="102" height="44" rx="6" fill="#070a0e" stroke="#273244" stroke-width="1.2"/>
+          <rect x="5" y="5" width="92" height="34" rx="3.5" fill="#c6f135"/>
+          <text id="intro-lcd-top" x="11" y="20" fill="#111a03" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Siap Ditiup...</text>
+          <text id="intro-lcd-bottom" x="11" y="32" fill="#283807" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">Sensor Aktif</text>
+        </g>
+        <text x="653" y="267" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1.5">BREATHESYNC</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="absolute bottom-9 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 z-20 w-64">
+    <span id="intro-status-label" class="text-xs font-medium text-slate-400 tracking-wide transition-opacity duration-300">Mendeteksi aliran napas...</span>
+    <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden"><div id="intro-progress-bar" class="h-full w-0 bg-gradient-to-r from-mint to-emerald-400 rounded-full transition-all duration-150 ease-out"></div></div>
+  </div>
+</div>
 
 <!-- NAV -->
 <nav id="nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
@@ -237,7 +333,6 @@ html.light .pill-tag{background:rgba(14,124,134,.09)}
 
   <div class="relative z-10 mx-auto grid w-full max-w-[1400px] items-center gap-10 px-5 pb-16 pt-0 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
     <div>
-      <span class="pill-tag"><span class="pulse" aria-hidden="true"></span>Perangkat Smart Spirometry · IoT</span>
       <h1 class="hero-title mt-6">Masa depan skrining paru<br><span class="grad-text">dimulai dari sini.</span></h1>
       <p class="pembuka mt-6 max-w-[560px]"><strong class="font-bold" style="color:var(--c-ink2)">Smart Spirometry</strong> adalah spirometer digital portabel untuk skrining awal kapasitas paru. Sensor aliran air terkalibrasi dan NodeMCU ESP8266 membaca laju puncak tiupan; firmware menyaring pulsa inersia lalu mengirim data lewat REST API HTTPS ke dashboard dan database cloud. Hasilnya tampil di LCD 16x2 dan Tri-LED, lalu diringkas AI di dashboard menjadi laporan yang mudah dibaca. Pengukuran ini bersifat indikatif, bukan pengganti diagnosis medis.</p>
       <div class="mt-8 flex flex-wrap gap-3">
@@ -252,14 +347,15 @@ html.light .pill-tag{background:rgba(14,124,134,.09)}
     </div>
 
     <div class="hero-device-wrap relative mx-auto w-full max-w-[660px]">
-      <div class="device-sinar" aria-hidden="true"></div>
-      <div class="device-sinar-rim" aria-hidden="true"></div>
-      <div class="device-sinar-scan" aria-hidden="true"></div>
       <div class="floating-chip chip-1"><div class="flex items-center gap-2"><span class="dot"></span><b>ESP8266</b></div><small>Mikrokontroler utama</small></div>
       <div class="floating-chip chip-2"><div class="flex items-center gap-2"><span class="dot"></span><b>3 Tiupan</b></div><small>Satu sesi pemeriksaan</small></div>
       <div class="floating-chip chip-3"><div class="flex items-center gap-2"><span class="dot"></span><b>Real-time</b></div><small>Data terkirim otomatis</small></div>
-      <img src="assets/hero-device.png" alt="Perangkat Smart Spirometry — alat ukur kapasitas paru" class="hero-device mx-auto w-full object-contain" fetchpriority="high">
-      <p class="relative z-10 mt-4 text-center text-[11px] font-bold tracking-wider" style="color:var(--c-sub2)">PROTOTIPE PERANGKAT SMART SPIROMETRY</p>
+      <div id="device-3d" class="mx-auto w-full" aria-label="Mockup 3D interaktif perangkat Smart Spirometry">
+        <img src="assets/hero-device.png" alt="Perangkat Smart Spirometry" class="device-3d-fallback" fetchpriority="high">
+        <canvas id="device-3d-canvas" aria-hidden="true"></canvas>
+        <span class="device-3d-hint">SERET UNTUK MEMUTAR</span>
+      </div>
+      <p class="relative z-10 mt-4 text-center text-[11px] font-bold tracking-wider" style="color:var(--c-sub2)">SMART SPIROMETRY · MOCKUP INTERAKTIF</p>
     </div>
   </div>
   <div class="scroll-hint"><span>Scroll</span><i></i></div>
@@ -279,12 +375,15 @@ html.light .pill-tag{background:rgba(14,124,134,.09)}
         <div class="kartu span-4 flex flex-col p-8">
           <p class="label">Prinsip kami</p>
           <p class="mt-5 text-lg font-bold leading-relaxed">"Teknologi yang rumit, pengalaman yang terasa mudah."</p>
-          <div class="relative flex flex-1 items-center justify-center py-4" aria-hidden="true">
-            <div class="orb orb-a !opacity-40 !blur-[50px]"></div>
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="var(--c-accent-soft)" stroke="var(--c-accent-line)" stroke-width="1" style="opacity:.9"><path d="M9 7H6a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2H4"/><path d="M20 7h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2h-2"/></svg>
-          </div>
-          <div class="pt-4">
-            <div class="line-glow"></div>
+          <div class="mt-auto pt-10">
+            <div class="flex items-center gap-2 text-[11px] font-semibold" style="color:var(--c-ink2)">
+              <span class="h-2 w-2 shrink-0 rounded-full" style="background:var(--c-accent)"></span><span>Perangkat</span>
+              <span class="h-px min-w-3 flex-1" style="background:var(--c-line)"></span>
+              <span class="h-2 w-2 shrink-0 rounded-full" style="background:var(--c-accent)"></span><span>Dashboard</span>
+              <span class="h-px min-w-3 flex-1" style="background:var(--c-line)"></span>
+              <span class="h-2 w-2 shrink-0 rounded-full" style="background:var(--c-accent)"></span><span>Laporan</span>
+            </div>
+            <div class="line-glow mt-6"></div>
             <p class="mt-5 text-xs leading-relaxed" style="color:var(--c-sub)">Satu perangkat, satu dashboard, satu alur yang nyambung.</p>
           </div>
         </div>
@@ -521,6 +620,204 @@ html.light .pill-tag{background:rgba(14,124,134,.09)}
   document.querySelectorAll('[data-hitung]').forEach(function(el){co.observe(el)});
 
   document.getElementById('tahun').textContent=String(new Date().getFullYear());
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+(function(){
+  var stage=document.getElementById('device-3d'),canvas=document.getElementById('device-3d-canvas');
+  if(!stage||!canvas||typeof THREE==='undefined')return;
+  try{
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.outputEncoding=THREE.sRGBEncoding;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
+    var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);
+    camera.position.set(0,.25,6.4);camera.lookAt(0,0,0);
+
+    scene.add(new THREE.AmbientLight(0x9fc4d6,.48));
+    var key=new THREE.DirectionalLight(0xffffff,1.9);key.position.set(3,4,5);scene.add(key);
+    var rim=new THREE.DirectionalLight(0x00d4b2,1.35);rim.position.set(-4,1,-3);scene.add(rim);
+    var fill=new THREE.PointLight(0x22e0a1,.55,12);fill.position.set(-2,-2,3);scene.add(fill);
+
+    function roundedShape(w,h,r){
+      var s=new THREE.Shape(),x=-w/2,y=-h/2;
+      s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+      s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+      s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+      s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;
+    }
+    function extrude(shape,depth,mat,bevel){
+      var g=new THREE.ExtrudeGeometry(shape,{depth:depth,bevelEnabled:true,bevelThickness:bevel||.04,bevelSize:bevel||.04,bevelSegments:3,curveSegments:10});
+      g.translate(0,0,-depth/2);return new THREE.Mesh(g,mat);
+    }
+
+    var device=new THREE.Group();scene.add(device);
+    var shell=extrude(roundedShape(3.5,1.95,.22),.42,new THREE.MeshStandardMaterial({color:0x12161d,metalness:.82,roughness:.28}),.06);
+    device.add(shell);
+    var shellEdge=new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry,28),new THREE.LineBasicMaterial({color:0x00d4b2,transparent:true,opacity:.22}));
+    device.add(shellEdge);
+    var face=extrude(roundedShape(3.3,1.75,.16),.035,new THREE.MeshStandardMaterial({color:0x090d13,metalness:.55,roughness:.42}),.02);
+    face.position.z=.24;device.add(face);
+
+    var lcdCanvas=document.createElement('canvas');lcdCanvas.width=512;lcdCanvas.height=220;
+    var lc=lcdCanvas.getContext('2d');
+    lc.fillStyle='#c6f135';lc.fillRect(0,0,512,220);
+    lc.fillStyle='#1a2604';lc.font='bold 42px JetBrains Mono, monospace';lc.fillText('SIAP DITIUP',28,92);
+    lc.font='500 34px JetBrains Mono, monospace';lc.fillStyle='#2d3b08';lc.fillText('Flow : 0 L/m',28,158);
+    var lcdTex=new THREE.CanvasTexture(lcdCanvas);lcdTex.encoding=THREE.sRGBEncoding;
+    var lcd=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.67),new THREE.MeshBasicMaterial({map:lcdTex}));
+    lcd.position.set(.55,.12,.278);device.add(lcd);
+
+    var ledColors=[0x10b981,0xeab308,0xff2d4a],ledMats=[];
+    ledColors.forEach(function(c,i){
+      var m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i===2?1.05:.32,roughness:.22});
+      ledMats.push(m);
+      var led=new THREE.Mesh(new THREE.SphereGeometry(.095,24,16),m);
+      led.position.set(-1.05,.55-i*.43,.295);device.add(led);
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(.14,.018,8,24),new THREE.MeshStandardMaterial({color:0x2b3442,metalness:.7,roughness:.3}));
+      ring.position.set(-1.05,.55-i*.43,.29);device.add(ring);
+    });
+
+    var curve=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.55,.62,.45),new THREE.Vector3(-2.05,.42,.7),new THREE.Vector3(-1.45,-.15,.85),
+      new THREE.Vector3(-.4,-.95,.9),new THREE.Vector3(.9,-1.05,.75),new THREE.Vector3(1.6,-.62,.45),
+      new THREE.Vector3(1.55,-.05,.3)
+    ]);
+    var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.075,14,false),new THREE.MeshStandardMaterial({color:0xb9c7d6,metalness:.1,roughness:.38}));
+    device.add(tube);
+    var flowCurve=new THREE.CatmullRomCurve3(curve.points.map(function(p){return new THREE.Vector3(p.x,p.y+.045,p.z+.05)}));
+    var flow=new THREE.Mesh(new THREE.TubeGeometry(flowCurve,90,.028,8,false),new THREE.MeshBasicMaterial({color:0x00d4b2,transparent:true,opacity:.85}));
+    device.add(flow);
+    var mouth=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.5,20),new THREE.MeshStandardMaterial({color:0xe8eef5,metalness:.1,roughness:.4}));
+    mouth.rotation.z=Math.PI/2.35;mouth.position.set(-2.6,.68,.46);device.add(mouth);
+    var port=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.32,20),new THREE.MeshStandardMaterial({color:0x232a34,metalness:.6,roughness:.35}));
+    port.rotation.x=Math.PI/2;port.position.set(1.55,-.02,.28);device.add(port);
+
+    var base=new THREE.Mesh(new THREE.CircleGeometry(2.35,64),new THREE.MeshBasicMaterial({color:0x00d4b2,transparent:true,opacity:.055,side:THREE.DoubleSide}));
+    base.rotation.x=-Math.PI/2;base.position.y=-1.45;scene.add(base);
+
+    device.rotation.set(.08,-.32,0);
+    var targetX=.08,targetY=-.32,dragging=false,lastX=0,lastY=0,autoplay=!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    stage.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId)});
+    stage.addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      targetY+=(e.clientX-lastX)*.008;targetX+=(e.clientY-lastY)*.006;
+      targetX=Math.max(-.35,Math.min(.45,targetX));lastX=e.clientX;lastY=e.clientY;
+    });
+    function release(){dragging=false}
+    stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('pointerleave',release);
+
+    function resize(){
+      var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    }
+    if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+    window.addEventListener('resize',resize);resize();
+
+    var pulse=0;
+    function animate(){
+      requestAnimationFrame(animate);
+      if(autoplay&&!dragging)targetY+=.0022;
+      device.rotation.x+=(targetX-device.rotation.x)*.08;
+      device.rotation.y+=(targetY-device.rotation.y)*.08;
+      pulse+=.04;ledMats[2].emissiveIntensity=.85+Math.sin(pulse)*.28;
+      flow.material.opacity=.55+Math.sin(pulse*.7)*.25;
+      lc.clearRect(0,0,512,220);lc.fillStyle='#c6f135';lc.fillRect(0,0,512,220);
+      lc.fillStyle='#1a2604';lc.font='bold 42px JetBrains Mono, monospace';lc.fillText('SIAP DITIUP',28,92);
+      lc.font='500 34px JetBrains Mono, monospace';lc.fillStyle='#2d3b08';lc.fillText('Flow : 0 L/m',28,158);
+      lcdTex.needsUpdate=true;
+      renderer.render(scene,camera);
+    }
+    stage.classList.add('webgl-ready');animate();
+  }catch(err){stage.classList.remove('webgl-ready');stage.classList.add('no-webgl')}
+})();
+</script>
+
+<script>
+(function(){
+  var introOverlay=document.getElementById('intro-overlay'),
+      cameraRig=document.getElementById('camera-rig'),
+      redIndicator=document.getElementById('red-indicator-node'),
+      iotNetwork=document.getElementById('iot-network-layer'),
+      lcdTop=document.getElementById('intro-lcd-top'),
+      lcdBottom=document.getElementById('intro-lcd-bottom'),
+      statusLabel=document.getElementById('intro-status-label'),
+      progressBar=document.getElementById('intro-progress-bar'),
+      btnSkip=document.getElementById('btn-skip-intro'),
+      particleCanvas=document.getElementById('breath-particles-canvas'),
+      pCtx=particleCanvas.getContext('2d');
+  var sequenceTimers=[],progressTimer=null,particleAnimId=null,particles=[],introCompleted=false;
+
+  function resizeParticleCanvas(){
+    if(!particleCanvas)return;
+    var rect=cameraRig.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    particleCanvas.width=rect.width*dpr;particleCanvas.height=rect.height*dpr;
+    pCtx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function spawnBreathParticle(w,h){
+    return{x:w*.37+(Math.random()-.5)*10,y:h*.45+(Math.random()-.5)*12,vx:2.2+Math.random()*2.4,vy:(Math.random()-.35)*1.4,size:1.5+Math.random()*2.5,alpha:.75,life:0,maxLife:45+Math.random()*30};
+  }
+  function animateBreathParticles(){
+    var w=cameraRig.clientWidth,h=cameraRig.clientHeight;
+    pCtx.clearRect(0,0,w,h);
+    if(particles.length<36&&Math.random()>.25)particles.push(spawnBreathParticle(w,h));
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i];p.life++;p.x+=p.vx;p.y+=p.vy+Math.sin(p.life*.14)*.85;
+      var progress=p.life/p.maxLife,currentAlpha=p.alpha*(1-progress);
+      pCtx.beginPath();pCtx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      pCtx.fillStyle=progress>.65?'rgba(255,59,92,'+currentAlpha+')':'rgba(20,227,168,'+currentAlpha+')';
+      pCtx.fill();
+      if(p.life>=p.maxLife)particles.splice(i,1);
+    }
+    if(!introCompleted)particleAnimId=requestAnimationFrame(animateBreathParticles);
+  }
+  function clearTimers(){
+    sequenceTimers.forEach(function(t){clearTimeout(t)});sequenceTimers=[];
+    if(progressTimer)clearInterval(progressTimer);
+    if(particleAnimId)cancelAnimationFrame(particleAnimId);
+  }
+  function startCinematicIntro(){
+    clearTimers();introCompleted=false;particles=[];
+    document.body.classList.add('intro-locked');
+    introOverlay.style.display='flex';introOverlay.classList.remove('is-sliding-down');
+    cameraRig.className='scene-1-blow select-none';
+    redIndicator.classList.remove('led-red-engaged');iotNetwork.classList.remove('is-active');
+    lcdTop.textContent='Siap Ditiup...';lcdBottom.textContent='Sensor Aktif';
+    statusLabel.textContent='Mendeteksi aliran napas...';progressBar.style.width='0%';
+    resizeParticleCanvas();animateBreathParticles();
+    var startTime=performance.now(),totalMs=5800;
+    progressTimer=setInterval(function(){
+      var pct=Math.min(100,Math.round(((performance.now()-startTime)/totalMs)*100));
+      progressBar.style.width=pct+'%';if(pct>=100)clearInterval(progressTimer);
+    },40);
+    sequenceTimers.push(setTimeout(function(){
+      cameraRig.className='scene-2-zoom-in select-none';redIndicator.classList.add('led-red-engaged');
+      lcdTop.textContent='Peak: 485 L/min';lcdBottom.textContent='Terekam (1/3)';
+      statusLabel.textContent='Puncak tiupan terdeteksi';
+    },2000));
+    sequenceTimers.push(setTimeout(function(){
+      cameraRig.className='scene-3-zoom-out select-none';iotNetwork.classList.add('is-active');
+      statusLabel.textContent='Menyinkronkan ke cloud...';
+    },4000));
+    sequenceTimers.push(setTimeout(completeIntroTransition,5600));
+  }
+  function completeIntroTransition(){
+    if(introCompleted)return;
+    introCompleted=true;clearTimers();
+    progressBar.style.width='100%';
+    cameraRig.className='scene-4-slide-down select-none';
+    introOverlay.classList.add('is-sliding-down');
+    document.body.classList.remove('intro-locked');
+    sequenceTimers.push(setTimeout(function(){
+      if(introOverlay.classList.contains('is-sliding-down'))introOverlay.style.display='none';
+    },1200));
+  }
+  btnSkip.addEventListener('click',completeIntroTransition);
+  window.addEventListener('resize',function(){if(!introCompleted)resizeParticleCanvas()});
+  startCinematicIntro();
 })();
 </script>
 </body>
