@@ -230,7 +230,7 @@ html.light{
   --intro-tube:#94a3b8;--intro-tube-glint:#ffffff;--intro-node-fill:#ffffff;--intro-node-text:#334155;--intro-ambient:.1;
 }
 body.intro-locked{overflow:hidden}
-#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--intro-bg);transition:transform 1.15s cubic-bezier(.76,0,.24,1),opacity .22s linear .93s;will-change:transform,opacity}
+#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--intro-bg);transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.76,0,.24,1),opacity .32s linear 1.08s;will-change:transform,opacity}
 .intro-ink{color:var(--intro-ink)!important}
 .intro-muted{color:var(--intro-muted)!important}
 #btn-skip-intro{color:var(--intro-muted);background:var(--intro-surface);border-color:var(--intro-border)}
@@ -245,10 +245,13 @@ body.intro-locked{overflow:hidden}
 .intro-tube{fill:var(--intro-tube);stroke:var(--intro-tube)}
 .intro-node-bg{fill:var(--intro-node-fill)}
 .intro-node-text{fill:var(--intro-node-text)}
-#intro-overlay.is-sliding-down{transform:translate3d(0,100vh,0);opacity:0;pointer-events:none}
-/* Dashboard ikut naik saat penutup benar-benar meluncur ke bawah (bukan sekadar memudar). */
-body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardSlideIn 1.1s cubic-bezier(.22,1,.36,1) .12s both}
-@keyframes dashboardSlideIn{from{transform:translate3d(0,-48px,0);opacity:.2}to{transform:translate3d(0,0,0);opacity:1}}
+#intro-overlay.is-sliding-down{transform:translate3d(0,105vh,0) scale(1.012);opacity:0;box-shadow:0 -34px 90px -24px var(--c-accent-soft);pointer-events:none}
+/* Tirai turun, dashboard naik menyusul — berurutan dengan jeda kecil supaya terasa mengalir. */
+body.intro-reveal #nav{animation:dashboardDropIn 1.05s cubic-bezier(.22,1,.36,1) .18s both}
+body.intro-reveal header#utama{animation:dashboardDropIn 1.25s cubic-bezier(.22,1,.36,1) .28s both}
+body.intro-reveal main{animation:dashboardDropIn 1.3s cubic-bezier(.22,1,.36,1) .4s both}
+body.intro-reveal footer{animation:dashboardDropIn 1.3s cubic-bezier(.22,1,.36,1) .5s both}
+@keyframes dashboardDropIn{0%{transform:translate3d(0,-58px,0) scale(.985);opacity:.25}55%{opacity:1}100%{transform:translate3d(0,0,0) scale(1);opacity:1}}
 #camera-rig{position:relative;width:100%;max-width:920px;height:480px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1);will-change:transform}
 #camera-rig.scene-1-blow{transform:translate3d(0,0,0) scale(1)}
 #camera-rig.scene-2-zoom-in{transform:translate3d(-315px,-12px,0) scale(2.55)}
@@ -871,8 +874,10 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
     document.body.classList.add('intro-reveal');
     sequenceTimers.push(setTimeout(function(){
       if(introOverlay.classList.contains('is-sliding-down'))introOverlay.style.display='none';
+    },1500));
+    sequenceTimers.push(setTimeout(function(){
       document.body.classList.remove('intro-reveal');
-    },1400));
+    },1950));
   }
   btnSkip.addEventListener('click',completeIntroTransition);
   window.addEventListener('resize',function(){if(!introCompleted)resizeParticleCanvas()});
