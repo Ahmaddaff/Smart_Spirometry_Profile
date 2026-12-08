@@ -41,6 +41,7 @@ html.light{
   --c-shadow:0 1px 2px rgba(16,49,58,.05),0 12px 30px -16px rgba(16,49,58,.22);
 }
 *{box-sizing:border-box}
+html{overflow-x:hidden}
 body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(--c-app);color:var(--c-ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--c-accent);color:var(--c-accent-ink)}
 
@@ -118,6 +119,16 @@ body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(-
 .timeline::before{content:'';position:absolute;top:26px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,var(--c-accent-line),var(--c-line),var(--c-accent-line))}
 .timeline::after{content:'';position:absolute;top:25px;left:6%;width:86px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--c-accent),transparent);box-shadow:0 0 14px var(--c-accent);animation:hembus 4.6s ease-in-out infinite;pointer-events:none}
 @keyframes hembus{0%{left:6%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(94% - 86px);opacity:0}}
+@media(max-width:767px){
+  .timeline{display:block}
+  .timeline > div{position:relative;min-height:92px;padding-left:74px;margin-bottom:26px;text-align:left}
+  .timeline > div:last-child{margin-bottom:0}
+  .timeline > div h3{margin-top:2px}
+  .timeline .tl-node{position:absolute;left:0;top:0;margin:0}
+  .timeline::before{top:26px;bottom:46px;left:26px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,var(--c-accent-line),var(--c-line),var(--c-accent-line))}
+  .timeline::after{top:26px;left:26px;width:3px;height:86px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--c-accent),transparent);animation:hembusV 4.6s ease-in-out infinite}
+  @keyframes hembusV{0%{top:26px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 112px);opacity:0}}
+}
 .team-empty{height:20rem;width:100%;background:linear-gradient(135deg,var(--c-elev2),var(--c-elev));border-bottom:1px dashed var(--c-line)}
 .tl-node{position:relative;z-index:1;width:52px;height:52px;border-radius:16px;background:var(--c-card);border:1px solid var(--c-accent-line);display:grid;place-items:center;color:var(--c-accent);font-weight:800;font-size:12px;box-shadow:0 0 22px var(--c-accent-soft)}
 .pipeline-step{position:relative;transition:transform .25s ease}
