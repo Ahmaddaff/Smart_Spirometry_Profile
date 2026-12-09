@@ -230,7 +230,7 @@ html.light{
   --intro-tube:#94a3b8;--intro-tube-glint:#ffffff;--intro-node-fill:#ffffff;--intro-node-text:#334155;--intro-ambient:.1;
 }
 body.intro-locked{overflow:hidden}
-#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--intro-bg);transition:opacity .95s cubic-bezier(.4,0,.2,1) .55s,transform .95s cubic-bezier(.4,0,.2,1) .55s;will-change:opacity,transform}
+#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--intro-bg);transition:opacity 1s cubic-bezier(.4,0,.2,1) .45s,transform 1s cubic-bezier(.4,0,.2,1) .45s;will-change:opacity,transform}
 .intro-ink{color:var(--intro-ink)!important}
 .intro-muted{color:var(--intro-muted)!important}
 #btn-skip-intro{color:var(--intro-muted);background:var(--intro-surface);border-color:var(--intro-border)}
@@ -248,12 +248,17 @@ body.intro-locked{overflow:hidden}
 /* Logo intro memakai aset yang sama persis dengan navbar, lalu "terbang" ke posisinya. */
 #intro-wordmark{position:fixed;left:50%;top:50%;z-index:10000;display:block;width:clamp(260px,42vw,520px);height:auto;transform:translate(-50%,-50%);transform-origin:50% 50%;opacity:0;pointer-events:none;will-change:transform,opacity}
 #intro-overlay.is-morphing{opacity:0;transform:translate3d(0,3vh,0);pointer-events:none}
-#intro-overlay.is-morphing > *{opacity:0;transition:opacity .4s ease}
-/* Dashboard muncul perlahan: blur dan skala melebur jadi tajam. */
-body.intro-reveal #nav{animation:navMasuk .8s ease .5s both}
-body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardBloom 1.15s cubic-bezier(.22,1,.36,1) .55s both}
+/* Isi intro memudar pelan supaya tidak ada jeda gelap sebelum dashboard tampak. */
+#intro-overlay.is-morphing > *{opacity:0;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+/* Dashboard muncul perlahan: blur dan skala melebur jadi tajam dengan kurva lembut. */
+body.intro-reveal #nav{animation:navMasuk 1s cubic-bezier(.4,0,.2,1) .35s both}
+/* Logo navbar tetap tersembunyi sampai logo terbang mendarat tepat di posisinya, lalu crossfade — tidak ada dua logo. */
+body.intro-reveal .nav-logo{animation:navLogoMasuk 1.5s linear both}
+body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardBloom 1.25s cubic-bezier(.4,0,.2,1) .35s both}
 @keyframes navMasuk{from{opacity:0}to{opacity:1}}
-@keyframes dashboardBloom{from{opacity:0;transform:scale(1.01);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes navLogoMasuk{0%,78%{opacity:0}100%{opacity:1}}
+@keyframes dashboardBloom{from{opacity:0;transform:scale(1.008);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){body.intro-reveal .nav-logo{animation:none;opacity:1}}
 #camera-rig{position:relative;width:100%;max-width:920px;height:480px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1);will-change:transform}
 #camera-rig.scene-1-blow{transform:translate3d(0,0,0) scale(1)}
 #camera-rig.scene-2-zoom-in{transform:translate3d(-315px,-12px,0) scale(2.55)}
