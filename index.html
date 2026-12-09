@@ -265,7 +265,9 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
 /* Zoom yang cukup dekat tanpa memotong siluet, tabung, atau perangkat. */
 #camera-rig.scene-2-zoom-in{transform:translate3d(0,20px,0) scale(1.4)}
 #camera-rig.scene-3-zoom-out{transform:translate3d(0,-10px,0) scale(.32)}
-#camera-rig.scene-4-slide-down{transform:translate3d(140px,240px,0) scale(.28);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+/* Sertakan transisi opacity di sini: aturan scene-4 mengalahkan aturan .is-morphing > * pada specificity,
+   sehingga tanpa ini hardware langsung hilang (glitch) saat intro ditutup. */
+#camera-rig.scene-4-slide-down{transform:translate3d(140px,240px,0) scale(.28);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .8s cubic-bezier(.4,0,.2,1)}
 .silhouette-breathe{transform-origin:280px 280px;animation:softBreath 2.6s ease-in-out infinite}
 @keyframes softBreath{0%,100%{transform:scale(1)}40%{transform:scale(1.025,1.015)}}
 .breath-wave-1{stroke-dasharray:24 18;animation:streamFlow .8s linear infinite}
