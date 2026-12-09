@@ -262,7 +262,8 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
 @media(prefers-reduced-motion:reduce){body.intro-reveal .nav-logo{animation:none;opacity:1}}
 #camera-rig{position:relative;width:100%;max-width:920px;height:480px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1);will-change:transform}
 #camera-rig.scene-1-blow{transform:translate3d(0,0,0) scale(1)}
-#camera-rig.scene-2-zoom-in{transform:translate3d(-315px,-12px,0) scale(2.55)}
+/* Zoom yang cukup dekat tanpa memotong siluet, tabung, atau perangkat. */
+#camera-rig.scene-2-zoom-in{transform:translate3d(0,20px,0) scale(1.4)}
 #camera-rig.scene-3-zoom-out{transform:translate3d(0,-10px,0) scale(.32)}
 #camera-rig.scene-4-slide-down{transform:translate3d(140px,240px,0) scale(.28);transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .silhouette-breathe{transform-origin:280px 280px;animation:softBreath 2.6s ease-in-out infinite}
@@ -281,7 +282,7 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
 .iot-pulse-network.is-active{opacity:1;transform:scale(1)}
 .iot-ring-pulse{transform-origin:450px 245px;animation:pulseRing 3s ease-out infinite}
 @keyframes pulseRing{0%{transform:scale(.92);opacity:0}15%{opacity:.36}100%{transform:scale(1.18);opacity:0}}
-@media(max-width:767px){#camera-rig{height:360px}#camera-rig.scene-2-zoom-in{transform:translate3d(-85px,-8px,0) scale(2.1)}#camera-rig.scene-3-zoom-out{transform:translate3d(0,-6px,0) scale(.3)}#camera-rig.scene-4-slide-down{transform:translate3d(45px,180px,0) scale(.28)}}
+@media(max-width:767px){#camera-rig{height:360px}#camera-rig.scene-2-zoom-in{transform:translate3d(0,0,0) scale(1.15)}#camera-rig.scene-3-zoom-out{transform:translate3d(0,-6px,0) scale(.3)}#camera-rig.scene-4-slide-down{transform:translate3d(45px,180px,0) scale(.28)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
