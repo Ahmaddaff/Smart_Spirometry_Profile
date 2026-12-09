@@ -230,7 +230,7 @@ html.light{
   --intro-tube:#94a3b8;--intro-tube-glint:#ffffff;--intro-node-fill:#ffffff;--intro-node-text:#334155;--intro-ambient:.1;
 }
 body.intro-locked{overflow:hidden}
-#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--intro-bg);transition:opacity .7s cubic-bezier(.4,0,.2,1) .75s,transform .7s cubic-bezier(.65,0,.35,1) .75s;will-change:opacity,transform}
+#intro-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--intro-bg);transition:opacity .95s cubic-bezier(.4,0,.2,1) .55s,transform .95s cubic-bezier(.4,0,.2,1) .55s;will-change:opacity,transform}
 .intro-ink{color:var(--intro-ink)!important}
 .intro-muted{color:var(--intro-muted)!important}
 #btn-skip-intro{color:var(--intro-muted);background:var(--intro-surface);border-color:var(--intro-border)}
@@ -248,16 +248,13 @@ body.intro-locked{overflow:hidden}
 /* Wordmark intro "terbang" ke posisi logo di navbar. */
 #intro-wordmark{position:fixed;left:50%;top:50%;z-index:10000;display:flex;align-items:center;gap:.42em;transform:translate(-50%,-50%);transform-origin:50% 50%;font-size:clamp(2.4rem,6.4vw,4.75rem);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity}
 #intro-wordmark::before{content:'';width:.3em;height:.3em;flex:none;border-radius:50%;background:#14e3a8;box-shadow:0 0 30px rgba(20,227,168,.6)}
-#intro-wordmark.muncul{opacity:1;transition:opacity .22s ease}
-#intro-wordmark.terbang{transition:transform .95s cubic-bezier(.65,0,.35,1)}
-#intro-wordmark.mendarat{opacity:0;transition:opacity .28s ease}
-#intro-overlay.is-morphing{opacity:0;transform:translate3d(0,4vh,0);pointer-events:none}
-#intro-overlay.is-morphing > :not(#intro-wordmark){opacity:0;transition:opacity .35s ease}
+#intro-overlay.is-morphing{opacity:0;transform:translate3d(0,3vh,0);pointer-events:none}
+#intro-overlay.is-morphing > *{opacity:0;transition:opacity .4s ease}
 /* Dashboard muncul perlahan: blur dan skala melebur jadi tajam. */
-body.intro-reveal #nav{animation:navMasuk .6s ease .35s both}
-body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardBloom 1.2s cubic-bezier(.22,1,.36,1) .5s both}
+body.intro-reveal #nav{animation:navMasuk .8s ease .5s both}
+body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardBloom 1.15s cubic-bezier(.22,1,.36,1) .55s both}
 @keyframes navMasuk{from{opacity:0}to{opacity:1}}
-@keyframes dashboardBloom{from{opacity:0;transform:scale(1.014);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes dashboardBloom{from{opacity:0;transform:scale(1.01);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 #camera-rig{position:relative;width:100%;max-width:920px;height:480px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1);will-change:transform}
 #camera-rig.scene-1-blow{transform:translate3d(0,0,0) scale(1)}
 #camera-rig.scene-2-zoom-in{transform:translate3d(-315px,-12px,0) scale(2.55)}
@@ -877,32 +874,32 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
     progressBar.style.width='100%';
     cameraRig.className='scene-4-slide-down select-none';
     introOverlay.classList.add('is-morphing');
-    if(introWordmark)introWordmark.classList.add('muncul');
     document.body.classList.remove('intro-locked');
     window.scrollTo(0,0);
     document.body.classList.add('intro-reveal');
-    /* Wordmark sempat tampil di tengah, lalu mengecil dan mendarat di logo navbar. */
-    sequenceTimers.push(setTimeout(function(){
-      var logo=document.querySelector('.nav-logo');
-      if(!introWordmark||!logo)return;
+    /* Satu rangkaian berkesinambungan: muncul → mengecil ke logo → melebur. */
+    var logo=document.querySelector('.nav-logo');
+    if(introWordmark && logo && introWordmark.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
       var wr=introWordmark.getBoundingClientRect(),tr=logo.getBoundingClientRect();
       var skala=Math.max(.08,tr.width/wr.width);
       var dx=(tr.left+tr.width/2)-(wr.left+wr.width/2);
       var dy=(tr.top+tr.height/2)-(wr.top+wr.height/2);
-      introWordmark.classList.add('terbang');
-      void introWordmark.offsetWidth;
-      introWordmark.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+skala+')';
-    },300));
-    sequenceTimers.push(setTimeout(function(){
-      if(introWordmark)introWordmark.classList.add('mendarat');
-    },1280));
+      var awal='translate(-50%,-50%) scale(1)';
+      var akhir='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+skala+')';
+      introWordmark.animate([
+        {opacity:0,transform:awal,offset:0,easing:'ease-out'},
+        {opacity:1,transform:awal,offset:.18,easing:'cubic-bezier(.65,0,.35,1)'},
+        {opacity:1,transform:akhir,offset:.78,easing:'ease-in-out'},
+        {opacity:0,transform:akhir,offset:1}
+      ],{duration:1500,fill:'forwards'});
+    }
     sequenceTimers.push(setTimeout(function(){
       if(introOverlay.classList.contains('is-morphing'))introOverlay.style.display='none';
       if(introWordmark)introWordmark.style.display='none';
-    },1850));
+    },1750));
     sequenceTimers.push(setTimeout(function(){
       document.body.classList.remove('intro-reveal');
-    },1950));
+    },1850));
   }
   btnSkip.addEventListener('click',completeIntroTransition);
   window.addEventListener('resize',function(){if(!introCompleted)resizeParticleCanvas()});
