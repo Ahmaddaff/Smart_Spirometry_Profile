@@ -257,8 +257,8 @@ body.intro-locked{overflow:hidden}
 body.intro-pending #nav,body.intro-pending header#utama,body.intro-pending main,body.intro-pending footer{visibility:hidden}
 /* Reveal hanya dipicu setelah overlay intro dihapus dari DOM, jadi tidak ada dashboard
    yang "tumpah" ke dalam loading screen. */
-body.intro-reveal #nav,body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardMasuk .7s cubic-bezier(.4,0,.2,1) both}
-@keyframes dashboardMasuk{from{opacity:0;transform:scale(1.006);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+body.intro-reveal #nav,body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:dashboardMasuk .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes dashboardMasuk{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body.intro-reveal #nav,body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{animation:none}}
 #camera-rig{position:relative;width:100%;max-width:920px;height:480px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1);will-change:transform}
 #camera-rig.scene-1-blow{transform:translate3d(0,0,0) scale(1)}
@@ -915,21 +915,26 @@ setTimeout(function(){var o=document.getElementById('intro-overlay');if(o&&o.sty
       var akhir='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+skala+')';
       introWordmark.animate([
         {opacity:0,transform:awal,offset:0,easing:'ease-out'},
-        {opacity:1,transform:awal,offset:.16,easing:'cubic-bezier(.65,0,.35,1)'},
-        {opacity:1,transform:akhir,offset:.62,easing:'ease-in-out'},
+        {opacity:1,transform:awal,offset:.12,easing:'cubic-bezier(.65,0,.35,1)'},
+        {opacity:1,transform:akhir,offset:.70,easing:'ease-in-out'},
+        /* Jeda sesaat setelah logo mendarat, lalu memudar bergantian dengan dashboard. */
+        {opacity:1,transform:akhir,offset:.86},
         {opacity:0,transform:akhir,offset:1}
-      ],{duration:2100,fill:'forwards'});
+      ],{duration:2400,fill:'forwards'});
     }
+    /* Overlay mencapai opacity 0 di 1950ms (.45s delay + 1.5s transition).
+       Dashboard mulai masuk tepat di situ — tidak ada frame kosong antara intro dan dashboard. */
     sequenceTimers.push(setTimeout(function(){
       if(introOverlay.classList.contains('is-morphing'))introOverlay.style.display='none';
-      if(introWordmark)introWordmark.style.display='none';
-      /* Baru sekarang dashboard boleh muncul — loading screen sudah benar-benar pergi. */
       document.body.classList.remove('intro-pending');
       document.body.classList.add('intro-reveal');
-    },2350));
+    },1950));
+    sequenceTimers.push(setTimeout(function(){
+      if(introWordmark)introWordmark.style.display='none';
+    },2450));
     sequenceTimers.push(setTimeout(function(){
       document.body.classList.remove('intro-reveal');
-    },3200));
+    },2700));
   }
   btnSkip.addEventListener('click',completeIntroTransition);
   window.addEventListener('resize',function(){if(!introCompleted)resizeParticleCanvas()});
