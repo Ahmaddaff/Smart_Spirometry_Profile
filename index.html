@@ -245,9 +245,8 @@ body.intro-locked{overflow:hidden}
 .intro-tube{fill:var(--intro-tube);stroke:var(--intro-tube)}
 .intro-node-bg{fill:var(--intro-node-fill)}
 .intro-node-text{fill:var(--intro-node-text)}
-/* Wordmark intro "terbang" ke posisi logo di navbar. */
-#intro-wordmark{position:fixed;left:50%;top:50%;z-index:10000;display:flex;align-items:center;gap:.42em;transform:translate(-50%,-50%);transform-origin:50% 50%;font-size:clamp(2.4rem,6.4vw,4.75rem);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity}
-#intro-wordmark::before{content:'';width:.3em;height:.3em;flex:none;border-radius:50%;background:#14e3a8;box-shadow:0 0 30px rgba(20,227,168,.6)}
+/* Logo intro memakai aset yang sama persis dengan navbar, lalu "terbang" ke posisinya. */
+#intro-wordmark{position:fixed;left:50%;top:50%;z-index:10000;display:block;width:clamp(260px,42vw,520px);height:auto;transform:translate(-50%,-50%);transform-origin:50% 50%;opacity:0;pointer-events:none;will-change:transform,opacity}
 #intro-overlay.is-morphing{opacity:0;transform:translate3d(0,3vh,0);pointer-events:none}
 #intro-overlay.is-morphing > *{opacity:0;transition:opacity .4s ease}
 /* Dashboard muncul perlahan: blur dan skala melebur jadi tajam. */
@@ -353,7 +352,7 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
   </div>
 </div>
 
-<div id="intro-wordmark" class="intro-ink" aria-hidden="true">BreatheSync</div>
+<img id="intro-wordmark" src="assets/breathesync-logo-wide.png" alt="" aria-hidden="true">
 
 <!-- NAV -->
 <nav id="nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
@@ -880,6 +879,7 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
     /* Satu rangkaian berkesinambungan: muncul → mengecil ke logo → melebur. */
     var logo=document.querySelector('.nav-logo');
     if(introWordmark && logo && introWordmark.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      introWordmark.style.filter=logo.style.filter||'none';
       var wr=introWordmark.getBoundingClientRect(),tr=logo.getBoundingClientRect();
       var skala=Math.max(.08,tr.width/wr.width);
       var dx=(tr.left+tr.width/2)-(wr.left+wr.width/2);
