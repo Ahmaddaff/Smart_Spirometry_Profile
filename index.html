@@ -770,12 +770,14 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
     base.rotation.x=-Math.PI/2;base.position.y=-1.45;scene.add(base);
 
     device.rotation.set(.08,-.32,0);
-    var targetX=.08,targetY=-.32,dragging=false,lastX=0,lastY=0,autoplay=!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    /* Auto-rotation hanya ayunan kecil di sekitar depan perangkat, tidak sampai memutar ke sisi belakang yang polos. */
+    var targetX=.08,targetY=-.32,swayPhase=0,dragging=false,lastX=0,lastY=0,autoplay=!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
     stage.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId)});
     stage.addEventListener('pointermove',function(e){
       if(!dragging)return;
       targetY+=(e.clientX-lastX)*.008;targetX+=(e.clientY-lastY)*.006;
-      targetX=Math.max(-.35,Math.min(.45,targetX));lastX=e.clientX;lastY=e.clientY;
+      targetX=Math.max(-.35,Math.min(.45,targetX));
+      targetY=Math.max(-.62,Math.min(.62,targetY));lastX=e.clientX;lastY=e.clientY;
     });
     function release(){dragging=false}
     stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('pointerleave',release);
@@ -790,9 +792,10 @@ body.intro-reveal header#utama,body.intro-reveal main,body.intro-reveal footer{a
     var pulse=0;
     function animate(){
       requestAnimationFrame(animate);
-      if(autoplay&&!dragging)targetY+=.0022;
+      if(autoplay&&!dragging)swayPhase+=.012;
+      var yaw=targetY+(autoplay&&!dragging?Math.sin(swayPhase)*.16:0);
       device.rotation.x+=(targetX-device.rotation.x)*.08;
-      device.rotation.y+=(targetY-device.rotation.y)*.08;
+      device.rotation.y+=(yaw-device.rotation.y)*.08;
       pulse+=.04;ledMats[2].emissiveIntensity=.85+Math.sin(pulse)*.28;
       flow.material.opacity=.55+Math.sin(pulse*.7)*.25;
       lc.clearRect(0,0,512,220);lc.fillStyle='#c6f135';lc.fillRect(0,0,512,220);
