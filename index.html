@@ -268,7 +268,7 @@ body.intro-reveal #nav,body.intro-reveal header#utama,body.intro-reveal main,bod
 /* Hardware harus meluruh di tempat saat wordmark muncul — tanpa geser ke bawah yang membuat
    siluet orang terlihat "tenggelam". Transisi opacity tetap di sini karena aturan scene-4
    mengalahkan .is-morphing > * pada specificity (tanpa ini hardware hilang seketika). */
-#camera-rig.scene-4-slide-down{transform:translate3d(0,-10px,0) scale(.32);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .8s cubic-bezier(.4,0,.2,1)}
+#camera-rig.scene-4-slide-down{transform:translate3d(0,-10px,0) scale(.32);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .45s cubic-bezier(.4,0,.2,1)}
 .silhouette-breathe{transform-origin:280px 280px;animation:softBreath 2.6s ease-in-out infinite}
 @keyframes softBreath{0%,100%{transform:scale(1)}40%{transform:scale(1.025,1.015)}}
 .breath-wave-1{stroke-dasharray:24 18;animation:streamFlow .8s linear infinite}
@@ -915,9 +915,11 @@ setTimeout(function(){var o=document.getElementById('intro-overlay');if(o&&o.sty
       var awal='translate(-50%,-50%) scale(1)';
       var akhir='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+skala+')';
       introWordmark.animate([
-        {opacity:0,transform:awal,offset:0,easing:'ease-out'},
-        {opacity:1,transform:awal,offset:.10,easing:'cubic-bezier(.65,0,.35,1)'},
-        {opacity:1,transform:akhir,offset:.50,easing:'ease-in-out'},
+        /* Diam tidak terlihat sampai hardware selesai meluruh, agar orang tidak "terbungkus" tulisan. */
+        {opacity:0,transform:awal,offset:0},
+        {opacity:0,transform:awal,offset:.16},
+        {opacity:1,transform:awal,offset:.29,easing:'cubic-bezier(.65,0,.35,1)'},
+        {opacity:1,transform:akhir,offset:.58,easing:'ease-in-out'},
         /* Logo tetap bertahan sampai hampir seluruh halaman tampak, lalu memudar pelan. */
         {opacity:1,transform:akhir,offset:.80},
         {opacity:0,transform:akhir,offset:1}
